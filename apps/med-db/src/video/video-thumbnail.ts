@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Frame, Image, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, ImagePriority, VoidHtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Frame, Image, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, ImagePriority, VoidHtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

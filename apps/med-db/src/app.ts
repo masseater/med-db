@@ -1,4 +1,4 @@
-import { pages } from "@masseater.dev/plover";
+import { pages } from "@r_masseater/plover";
 import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/workers-otel/security-headers";
 import { data as prerendered } from "virtual:med-db/pages";
 

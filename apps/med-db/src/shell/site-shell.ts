@@ -1,5 +1,5 @@
-import { layout } from "@masseater.dev/plover";
-import { Stack, Main } from "@masseater.dev/plover/ui";
+import { layout } from "@r_masseater/plover";
+import { Stack, Main } from "@r_masseater/plover/ui";
 
 import { AppRoute } from "#/routes/index.ts";
 

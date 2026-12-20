@@ -1,5 +1,5 @@
-import { page } from "@masseater.dev/plover";
-import type { PageMap } from "@masseater.dev/plover";
+import { page } from "@r_masseater/plover";
+import type { PageMap } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";
 import { PersonPage } from "#/person-page/index.ts";

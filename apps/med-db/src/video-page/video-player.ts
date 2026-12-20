@@ -1,5 +1,5 @@
-import { Badge, Button, Frame, Overlay, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Badge, Button, Frame, Overlay, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 

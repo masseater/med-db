@@ -1,5 +1,5 @@
-import { formatNumber, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { formatNumber, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import {
   Badge,
   Button,
@@ -11,8 +11,8 @@ import {
   Surface,
   Text,
   Tone,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Boolean as Bool, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

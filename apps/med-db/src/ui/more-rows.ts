@@ -1,5 +1,5 @@
-import { NearEnd } from "@masseater.dev/plover";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { NearEnd } from "@r_masseater/plover";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";

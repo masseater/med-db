@@ -1,5 +1,5 @@
-import { Badge, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Badge, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { Accent } from "#/theme.ts";

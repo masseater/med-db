@@ -1,12 +1,7 @@
 import { fileURLToPath } from "node:url";
 
-import {
-  alchemyTasks,
-  deployCheckedBy,
-  servesPage,
-} from "@masseater.dev/cloudflare-account/run-tasks";
-import { plover } from "@masseater.dev/plover/vite";
-import { lapse } from "@r_masseater/workers-otel/lapse";
+import { alchemyTasks, deployCheckedBy, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
+import { plover } from "@r_masseater/plover/vite";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
@@ -35,7 +30,6 @@ const appConfig: UserConfig = {
   },
   test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [
-    lapse(),
     catalogData(fileURLToPath(new URL("./data", import.meta.url))),
     plover({ browserSampleRate: 0.1 }),
   ],

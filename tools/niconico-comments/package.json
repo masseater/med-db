@@ -13,7 +13,6 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

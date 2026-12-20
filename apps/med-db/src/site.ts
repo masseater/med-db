@@ -1,4 +1,4 @@
-import type { PageHead, Site, Visibility } from "@masseater.dev/plover";
+import type { PageHead, Site, Visibility } from "@r_masseater/plover";
 import { Option } from "effect";
 
 import { SEARCH_INDEX_ORIGIN, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";

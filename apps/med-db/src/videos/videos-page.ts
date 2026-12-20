@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 

@@ -1,6 +1,6 @@
-import { shown } from "@masseater.dev/plover";
-import { Heading, Stack } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { shown } from "@r_masseater/plover";
+import { Heading, Stack } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

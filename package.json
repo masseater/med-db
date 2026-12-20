@@ -1,0 +1,36 @@
+{
+  "name": "med-db-repository",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Med DB, a database of the songs and videos used in Niconico medleys and collaborations, built into static pages, and the tool that reads tracklist comments for it.",
+  "author": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
+  "type": "module",
+  "scripts": {
+    "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs && msch --prepare"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "catalog:stack",
+    "@r_masseater/msch": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "fallow": "catalog:stack",
+    "fallow-type-aware": "catalog:stack",
+    "oxlint-tsgolint": "catalog:",
+    "tsrs": "catalog:stack",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.15.1"
+  }
+}

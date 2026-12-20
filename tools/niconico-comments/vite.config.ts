@@ -1,4 +1,3 @@
-import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -8,5 +7,4 @@ export default defineConfig({
     },
   },
   test: { include: ["src/**/*.test.ts"] },
-  plugins: [lapse()],
 });

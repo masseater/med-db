@@ -1,5 +1,5 @@
-import { formatList, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { formatList, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { messages } from "#/messages.ts";

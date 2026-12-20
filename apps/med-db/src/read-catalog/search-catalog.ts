@@ -1,4 +1,4 @@
-import { Access, Query } from "@masseater.dev/plover";
+import { Access, Query } from "@r_masseater/plover";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 

@@ -1,5 +1,5 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText, PageHead } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText, PageHead } from "@r_masseater/plover";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";

@@ -1,5 +1,5 @@
-import { ButtonLink, Rail } from "@masseater.dev/plover/ui";
-import type { ButtonVariant, HtmlElement } from "@masseater.dev/plover/ui";
+import { ButtonLink, Rail } from "@r_masseater/plover/ui";
+import type { ButtonVariant, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

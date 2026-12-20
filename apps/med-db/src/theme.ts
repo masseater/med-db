@@ -1,5 +1,5 @@
-import { defineTheme } from "@masseater.dev/plover/theme";
-import type { OklchColor, TonePair } from "@masseater.dev/plover/theme";
+import { defineTheme } from "@r_masseater/plover/theme";
+import type { OklchColor, TonePair } from "@r_masseater/plover/theme";
 
 /**
  * @hime5 med-db.theme.accent

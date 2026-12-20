@@ -1,4 +1,4 @@
-import { shown as shownBy } from "@masseater.dev/plover";
+import { shown as shownBy } from "@r_masseater/plover";
 import { Option } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";

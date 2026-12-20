@@ -1,7 +1,7 @@
-import { shownList } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Stack } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { shownList } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Stack } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

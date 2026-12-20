@@ -1,7 +1,7 @@
 import { D1, R2 } from "@alchemy.run/cloudflare";
-import { JAPAN_BUCKET_HINT, JAPAN_DATABASE_HINT } from "@masseater.dev/cloudflare-account/japan";
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { website } from "@masseater.dev/plover/stack";
+import { JAPAN_BUCKET_HINT, JAPAN_DATABASE_HINT } from "@r_masseater/cloudflare-site/japan";
+import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
+import { website } from "@r_masseater/plover/stack";
 import { RemovalPolicy, Stack } from "alchemy";
 import { map } from "alchemy/Output";
 import { Effect } from "effect";

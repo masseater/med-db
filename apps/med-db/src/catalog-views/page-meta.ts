@@ -1,4 +1,4 @@
-import { settled } from "@masseater.dev/plover";
+import { settled } from "@r_masseater/plover";
 import { Array as Arr, Boolean as Bool, Option, pipe, String as Str } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import { Head } from "effect/ui";

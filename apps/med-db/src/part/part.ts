@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 
 import { STAFF_ROLE } from "#/catalog/index.ts";
 import type { StaffRole } from "#/catalog/index.ts";

@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { settled } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { settled } from "@r_masseater/plover";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";

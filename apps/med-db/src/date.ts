@@ -1,5 +1,5 @@
-import { formatDateTime } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { formatDateTime } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { DateTime, Option } from "effect";
 
 /** @stability experimental */

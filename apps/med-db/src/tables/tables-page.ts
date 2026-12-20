@@ -1,4 +1,4 @@
-import { Stack } from "@masseater.dev/plover/ui";
+import { Stack } from "@r_masseater/plover/ui";
 import { Match, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

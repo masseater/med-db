@@ -1,7 +1,7 @@
-import { formatNumber } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Badge, Heading, Stack, Tone } from "@masseater.dev/plover/ui";
-import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
+import { formatNumber } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Badge, Heading, Stack, Tone } from "@r_masseater/plover/ui";
+import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
