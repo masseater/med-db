@@ -11,6 +11,10 @@ import { catalogData } from "./src/vite/index.ts";
 /** @hime5 med-db.vite.config.app-config */
 const appConfig: UserConfig = {
   msch: {
+    devDependencies: {
+      "plover reads the OpenTelemetry packages as optional peers": { use: ["instrumentation"] },
+      "plover renders the pages at build time in Miniflare": { dependencies: ["miniflare"] },
+    },
     fallow: {
       ignoreExports: [{ file: "virtual-*.d.ts", exports: ["data"] }],
     },
