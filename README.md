@@ -18,7 +18,7 @@ Vite prints the address of the site. `vp run verify` at the root of the reposito
 
 ## Adding a song
 
-Every song, video and person is a JSON file named after its id, in a directory of `data/` for its kind. A new entry takes the next free number.
+In the same directory, every song, video and person is a JSON file named after its id, in a directory of `data/` for its kind. A new entry takes the next free number.
 
 ```sh
 next=$(( $(ls data/songs | sort -n | tail -1 | cut -d. -f1) + 1 ))
