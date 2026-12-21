@@ -17,19 +17,12 @@ import type { NicoComment } from "#/read-comments/tracklist/index.ts";
 
 import { NicoError } from "./nico-error.ts";
 
-/** @hime5 med-db.read-comments.nico.video */
-export type Video = Readonly<{ id: number; videoId: string }>;
-
 export class Niconico extends Context.Service<
   Niconico,
   Readonly<{
-    videos: Effect.Effect<readonly Video[], NicoError>;
     comments: (videoId: string) => Effect.Effect<readonly NicoComment[], NicoError>;
   }>
 >()("med-db/read-comments/nico/nico/Niconico") {}
-
-/** @hime5 med-db.read-comments.nico.list-url */
-const LIST_URL = "https://med-db.masseater.dev/data/videos.json";
 
 /** @hime5 med-db.read-comments.nico.watch-api */
 const WATCH_API = "https://www.nicovideo.jp/api/watch/v3_guest";
@@ -42,9 +35,6 @@ const FRONTEND_VERSION = "0";
 
 /** @hime5 med-db.read-comments.nico.client */
 const CLIENT = "med-db-tracklist-reader (+https://med-db.masseater.dev)";
-
-/** @hime5 med-db.read-comments.nico.video-key */
-const VIDEO_KEY = /^(?:sm|nm|so)\d+$/u;
 
 /** @hime5 med-db.read-comments.nico.snippet */
 const SNIPPET = 200;
@@ -63,15 +53,6 @@ const FIRST_FAILING_STATUS = 400;
 
 /** @hime5 med-db.read-comments.nico.easy */
 const EASY = "easy";
-
-/** @hime5 med-db.read-comments.nico.listing */
-const Listing = Schema.Array(
-  Schema.Struct({
-    id: Schema.Int,
-    videoId: Schema.NullOr(Schema.String),
-    partCount: Schema.Int,
-  }),
-);
 
 /** @hime5 med-db.read-comments.nico.target */
 const Target = Schema.Struct({ id: Schema.String, fork: Schema.String });
@@ -100,7 +81,6 @@ const Thread = Schema.Struct({ fork: Schema.String, comments: Schema.Array(Entry
 /** @hime5 med-db.read-comments.nico.threads */
 const Threads = Schema.Struct({ data: Schema.Struct({ threads: Schema.Array(Thread) }) });
 
-const decodeListing = Schema.decodeUnknownEffect(Listing);
 const decodeWatch = Schema.decodeUnknownEffect(Watch);
 const decodeThreads = Schema.decodeUnknownEffect(Threads);
 
@@ -192,35 +172,12 @@ const readComments = (
     );
   });
 
-const withoutParts = (listing: typeof Listing.Type): readonly Video[] =>
-  pipe(
-    listing,
-    Arr.flatMap(({ id, videoId, partCount }) =>
-      pipe(
-        Arr.fromNullishOr(videoId),
-        Arr.filter((key) => partCount === NONE && VIDEO_KEY.test(key)),
-        Arr.map((key) => ({ id, videoId: key })),
-      ),
-    ),
-  );
-
-const videosOf = (client: HttpClient.HttpClient): Effect.Effect<readonly Video[], NicoError> =>
-  send(client, "video list", HttpClientRequest.get(LIST_URL)).pipe(
-    Effect.flatMap((json) =>
-      decodeListing(json).pipe(
-        Effect.mapError(({ message }) => failure("video list had an unexpected shape", message)),
-      ),
-    ),
-    Effect.map(withoutParts),
-  );
-
 /** @hime5 med-db.read-comments.nico.live-niconico */
 export const liveNiconico: Layer.Layer<Niconico> = Layer.effect(
   Niconico,
   Effect.gen(function* live() {
     const client = yield* HttpClient.HttpClient;
     return Niconico.of({
-      videos: videosOf(client),
       comments: (videoId) => readComments(client, videoId),
     });
   }),
