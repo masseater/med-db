@@ -1,8 +1,12 @@
+import { fileURLToPath } from "node:url";
+
 import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Layer, Schema, String as Str, pipe } from "effect";
 
 import { Niconico, liveNiconico } from "#/read-comments/nico/index.ts";
-import type { NicoError, Video } from "#/read-comments/nico/index.ts";
+import type { NicoError } from "#/read-comments/nico/index.ts";
+import { partLessVideos } from "#/read-comments/part-less-videos/index.ts";
+import type { Video } from "#/read-comments/part-less-videos/index.ts";
 import { candidatesOf } from "#/read-comments/tracklist/index.ts";
 import type { Candidate, NicoComment } from "#/read-comments/tracklist/index.ts";
 
@@ -14,6 +18,9 @@ const ONE = 1;
 
 /** @hime5 med-db.read-comments.comment-tracklists-command.default-delay-ms */
 const DEFAULT_DELAY_MS = 1500;
+
+/** @hime5 med-db.read-comments.comment-tracklists-command.data-directory */
+const DATA_DIRECTORY = fileURLToPath(new URL("../../data", import.meta.url));
 
 /** @hime5 med-db.read-comments.comment-tracklists-command.failures-shown */
 const FAILURES_SHOWN = 5;
@@ -99,7 +106,7 @@ const summaryOf = (outcomes: readonly Outcome[]): unknown => {
 const run = Effect.gen(function* run() {
   const niconico = yield* Niconico;
   const config = yield* settings;
-  const all = yield* niconico.videos;
+  const all = yield* partLessVideos(DATA_DIRECTORY);
   const chosen = chosenOf(all, config);
   yield* Console.log(
     `${all.length.toString()} videos without parts, reading ${chosen.length.toString()}`,

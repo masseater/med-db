@@ -6,6 +6,6 @@ The `comment-tracklists` task reads the comments of the Niconico medley videos t
 LIMIT=20 vp run -r comment-tracklists
 ```
 
-It takes the list of videos from [med-db.masseater.dev/data/videos.json](https://med-db.masseater.dev/data/videos.json), reads the comments of `LIMIT` videos that have no parts, and prints one JSON line for each video with its candidates, then a summary. `OFFSET` skips that many videos, `STRIDE` takes every nth video, and `DELAY_MS` sets the pause between requests, 1500 milliseconds by default.
+It takes the videos from `data/videos/`, so it works from the checkout and needs no deploy, reads the comments of `LIMIT` Niconico videos that have no parts, and prints one JSON line for each video with its candidates, then a summary. `OFFSET` skips that many videos, `STRIDE` takes every nth video, and `DELAY_MS` sets the pause between requests, 1500 milliseconds by default.
 
 The task sends one request at a time and only reads: it never writes to `data/`, and the comments are printed, not kept.
