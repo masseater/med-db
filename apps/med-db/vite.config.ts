@@ -22,6 +22,7 @@ const appConfig: UserConfig = {
   run: {
     tasks: {
       ...alchemyTasks,
+      "comment-tracklists": { command: "node bin/comment-tracklists.ts", cache: false },
       "deploy:production": deployCheckedBy({
         stage: "production",
         checks: [

@@ -13,11 +13,11 @@ import {
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import type { HttpClientResponse } from "effect/http";
 
-import type { NicoComment } from "#/tracklist/index.ts";
+import type { NicoComment } from "#/read-comments/tracklist/index.ts";
 
 import { NicoError } from "./nico-error.ts";
 
-/** @hime5 niconico-comments.nico.video */
+/** @hime5 med-db.read-comments.nico.video */
 export type Video = Readonly<{ id: number; videoId: string }>;
 
 export class Niconico extends Context.Service<
@@ -26,45 +26,45 @@ export class Niconico extends Context.Service<
     videos: Effect.Effect<readonly Video[], NicoError>;
     comments: (videoId: string) => Effect.Effect<readonly NicoComment[], NicoError>;
   }>
->()("niconico-comments/nico/nico/Niconico") {}
+>()("med-db/read-comments/nico/nico/Niconico") {}
 
-/** @hime5 niconico-comments.nico.list-url */
+/** @hime5 med-db.read-comments.nico.list-url */
 const LIST_URL = "https://med-db.masseater.dev/data/videos.json";
 
-/** @hime5 niconico-comments.nico.watch-api */
+/** @hime5 med-db.read-comments.nico.watch-api */
 const WATCH_API = "https://www.nicovideo.jp/api/watch/v3_guest";
 
-/** @hime5 niconico-comments.nico.frontend-id */
+/** @hime5 med-db.read-comments.nico.frontend-id */
 const FRONTEND_ID = "6";
 
-/** @hime5 niconico-comments.nico.frontend-version */
+/** @hime5 med-db.read-comments.nico.frontend-version */
 const FRONTEND_VERSION = "0";
 
-/** @hime5 niconico-comments.nico.client */
+/** @hime5 med-db.read-comments.nico.client */
 const CLIENT = "med-db-tracklist-reader (+https://med-db.masseater.dev)";
 
-/** @hime5 niconico-comments.nico.video-key */
+/** @hime5 med-db.read-comments.nico.video-key */
 const VIDEO_KEY = /^(?:sm|nm|so)\d+$/u;
 
-/** @hime5 niconico-comments.nico.snippet */
+/** @hime5 med-db.read-comments.nico.snippet */
 const SNIPPET = 200;
 
-/** @hime5 niconico-comments.nico.radix */
+/** @hime5 med-db.read-comments.nico.radix */
 const RADIX = 36;
 
-/** @hime5 niconico-comments.nico.track-range */
+/** @hime5 med-db.read-comments.nico.track-range */
 const TRACK_RANGE = 2_000_000_000;
 
-/** @hime5 niconico-comments.nico.none */
+/** @hime5 med-db.read-comments.nico.none */
 const NONE = 0;
 
-/** @hime5 niconico-comments.nico.first-failing-status */
+/** @hime5 med-db.read-comments.nico.first-failing-status */
 const FIRST_FAILING_STATUS = 400;
 
-/** @hime5 niconico-comments.nico.easy */
+/** @hime5 med-db.read-comments.nico.easy */
 const EASY = "easy";
 
-/** @hime5 niconico-comments.nico.listing */
+/** @hime5 med-db.read-comments.nico.listing */
 const Listing = Schema.Array(
   Schema.Struct({
     id: Schema.Int,
@@ -73,31 +73,31 @@ const Listing = Schema.Array(
   }),
 );
 
-/** @hime5 niconico-comments.nico.target */
+/** @hime5 med-db.read-comments.nico.target */
 const Target = Schema.Struct({ id: Schema.String, fork: Schema.String });
 
-/** @hime5 niconico-comments.nico.thread-params */
+/** @hime5 med-db.read-comments.nico.thread-params */
 const ThreadParams = Schema.Struct({ targets: Schema.Array(Target), language: Schema.String });
 
-/** @hime5 niconico-comments.nico.nv-comment */
+/** @hime5 med-db.read-comments.nico.nv-comment */
 const NvComment = Schema.Struct({
   server: Schema.String,
   threadKey: Schema.String,
   params: ThreadParams,
 });
 
-/** @hime5 niconico-comments.nico.watch */
+/** @hime5 med-db.read-comments.nico.watch */
 const Watch = Schema.Struct({
   data: Schema.Struct({ comment: Schema.Struct({ nvComment: NvComment }) }),
 });
 
-/** @hime5 niconico-comments.nico.entry */
+/** @hime5 med-db.read-comments.nico.entry */
 const Entry = Schema.Struct({ no: Schema.Finite, vposMs: Schema.Finite, body: Schema.String });
 
-/** @hime5 niconico-comments.nico.thread */
+/** @hime5 med-db.read-comments.nico.thread */
 const Thread = Schema.Struct({ fork: Schema.String, comments: Schema.Array(Entry) });
 
-/** @hime5 niconico-comments.nico.threads */
+/** @hime5 med-db.read-comments.nico.threads */
 const Threads = Schema.Struct({ data: Schema.Struct({ threads: Schema.Array(Thread) }) });
 
 const decodeListing = Schema.decodeUnknownEffect(Listing);
@@ -214,7 +214,7 @@ const videosOf = (client: HttpClient.HttpClient): Effect.Effect<readonly Video[]
     Effect.map(withoutParts),
   );
 
-/** @hime5 niconico-comments.nico.live-niconico */
+/** @hime5 med-db.read-comments.nico.live-niconico */
 export const liveNiconico: Layer.Layer<Niconico> = Layer.effect(
   Niconico,
   Effect.gen(function* live() {

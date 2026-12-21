@@ -25,4 +25,4 @@ next=$(( $(ls data/songs | sort -n | tail -1 | cut -d. -f1) + 1 ))
 echo '{"title": "Example Song", "artist": "Example Artist"}' > data/songs/$next.json
 ```
 
-The site now lists the song at `/songs/<id>`, where `<id>` is the number the command chose. The fields of each kind are described in the README of the site under [apps](apps), and the tool that reads tracklist comments in the README of the tool under [tools](tools).
+The site now lists the song at `/songs/<id>`, where `<id>` is the number the command chose. The fields of each kind are described in the README of the site under [apps](apps).
