@@ -1,5 +1,4 @@
 import { formatNumber, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import {
   Badge,
   Button,
@@ -10,9 +9,8 @@ import {
   Page,
   Surface,
   Text,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Boolean as Bool, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -22,6 +20,8 @@ import { AppRoute } from "#/routes/index.ts";
 import { SiteSearch } from "#/ui/index.ts";
 
 import { Danmaku } from "./danmaku-view.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.hero.control */
 const CONTROL = {
@@ -46,7 +46,7 @@ export type HeroOptions<Msg> = Readonly<{
 const statLink = <Msg>(
   html: Html.H<Msg>,
   { href, text }: Readonly<{ href: string; text: LocalizedText }>,
-): HtmlElement<Msg, "a"> =>
+): ReturnType<Html.H<Msg>["a"]["attr"]> =>
   ButtonLink(html, { href, variant: "outline", size: "sm" }).children(text);
 
 /** @hime5 med-db.hero.links */
@@ -59,7 +59,7 @@ const LINKS = {
 const statChips = <Msg>(
   html: Html.H<Msg>,
   stats: Option.Option<Stats>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const count = (pick: (found: Stats) => number): LocalizedText =>
     pipe(
       stats,
@@ -70,7 +70,7 @@ const statChips = <Msg>(
   const videosCount = count((found) => found.videos);
   const songsCount = count((found) => found.songs);
   const peopleCount = count((found) => found.people);
-  const parts = Badge(html.span, { tone: Tone.secondary }).children(
+  const parts = Badge(html.span, { tone: tones().secondary }).children(
     messages.text("statParts", { count: partsCount }),
   );
   return Cluster(html.div, { gap: "sm", justify: "center", align: "center" }).children(
@@ -90,7 +90,10 @@ const statChips = <Msg>(
   );
 };
 
-const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement<Msg, "div"> => {
+const panel = <Msg>(
+  html: Html.H<Msg>,
+  stats: Option.Option<Stats>,
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const screen = Surface(html.div, { tone: "screen", padding: "lg", gap: "lg" });
   const title = Heading(html, { level: 1, size: "xl" }).children(verbatim(SITE_NAME));
   return Page(html.div, { width: "md", padding: "xl" }).children(
@@ -101,7 +104,7 @@ const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement
 const seekBar = <Msg>(
   html: Html.H<Msg>,
   { playing, toggled }: Pick<HeroOptions<Msg>, "playing" | "toggled">,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const control = Bool.match(playing, {
     onTrue: () => CONTROL.playing,
     onFalse: () => CONTROL.paused,
@@ -118,7 +121,7 @@ const seekBar = <Msg>(
 export const Hero = <Msg>(
   html: Html.H<Msg>,
   options: HeroOptions<Msg>,
-): HtmlElement<Msg, "section"> =>
+): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Surface(html.section, { tone: "screen", padding: "none", gap: "none" }).children(
     Layers(html.div).children(Danmaku(html, options), panel(html, options.stats)),
     seekBar(html, options),

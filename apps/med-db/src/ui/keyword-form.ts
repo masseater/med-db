@@ -1,10 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Button, FilterForm, Input, SearchForm } from "@r_masseater/plover/ui";
-import type { HtmlElement, VoidHtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.keyword-form.name */
 const NAME = "keyword";
@@ -18,7 +19,7 @@ export type Field = Readonly<{ label: LocalizedText; keyword: string | undefined
 const input = <Msg>(
   html: Html.H<Msg>,
   { label, keyword, typed }: Field & Readonly<{ typed?: ((keyword: string) => Msg) | undefined }>,
-): VoidHtmlElement<Msg, "input"> =>
+): Html.H<Msg>["input"] =>
   Input(html, {
     label,
     kind: "search",
@@ -34,14 +35,14 @@ const input = <Msg>(
     spellcheck: "false",
   });
 
-const submit = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "button"> =>
+const submit = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["button"]["attr"]> =>
   Button(html, { props: { type: "submit" } }).children(messages.text("search"));
 
 /** @stability experimental */
 export const KeywordForm = <Msg>(
   html: Html.H<Msg>,
   { action, ...field }: Field & Readonly<{ action: string }>,
-): HtmlElement<Msg, "search"> =>
+): ReturnType<Html.H<Msg>["search"]["attr"]> =>
   html.search.children(SearchForm(html, { action }).children(input(html, field), submit(html)));
 
 /** @stability experimental */
@@ -52,7 +53,7 @@ export const KeywordFilter = <Msg>(
     submitted,
     ...field
   }: Field & Readonly<{ typed: (keyword: string) => Msg; submitted: Msg }>,
-): HtmlElement<Msg, "search"> =>
+): ReturnType<Html.H<Msg>["search"]["attr"]> =>
   html.search.children(
     FilterForm(html, {
       onSubmit: submitted,
@@ -61,7 +62,7 @@ export const KeywordFilter = <Msg>(
   );
 
 /** @stability experimental */
-export const SiteSearch = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "search"> =>
+export const SiteSearch = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["search"]["attr"]> =>
   KeywordForm(html, {
     action: AppRoute.print(AppRoute.Search({ search: {} })),
     label: messages.text("searchLabel"),

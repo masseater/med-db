@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 
 import { SongSummariesJson } from "#/catalog-views/index.ts";
 import { PUBLISHED } from "#/read-catalog/freshness.ts";
@@ -7,8 +7,8 @@ import { PUBLISHED } from "#/read-catalog/freshness.ts";
 const MOST_SONGS = 100_000;
 
 /** @stability experimental */
-export class ReadSongs extends Query.Service<ReadSongs>()({
-  access: Access.public,
+export class ReadSongs extends queryService<ReadSongs>()({
+  access: publicAccess(),
   success: SongSummariesJson,
   maxItems: MOST_SONGS,
   staleTime: PUBLISHED,

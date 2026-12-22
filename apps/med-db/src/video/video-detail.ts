@@ -1,10 +1,11 @@
 import { formatList, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { messages } from "#/messages.ts";
 
 import { formatTime } from "./watch-url.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 med-db.video.used-at

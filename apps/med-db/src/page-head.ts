@@ -1,9 +1,13 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText, PageHead } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
 import type { AppRouteType } from "#/routes/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
 
 /** @stability experimental */
 export const titled =

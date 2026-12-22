@@ -1,5 +1,5 @@
 import { page } from "@r_masseater/plover";
-import type { PageMap } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 
 import { HomePage } from "#/home/index.ts";
 import { messages } from "#/messages.ts";
@@ -15,7 +15,7 @@ import { siteDescription, siteName, titled } from "./page-head.ts";
  * @stability experimental
  */
 export const catalogPages: Pick<
-  PageMap<typeof AppRoute>,
+  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
   "Home" | "Search" | "Videos" | "Songs" | "People"
 > = {
   Home: page(HomePage, {

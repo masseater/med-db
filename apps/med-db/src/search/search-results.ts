@@ -1,5 +1,4 @@
 import { Cluster, Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -11,8 +10,8 @@ import { VideoList, uploaderOf } from "#/video/index.ts";
 
 const pills = <Msg>(
   html: Html.H<Msg>,
-  items: readonly HtmlElement<Msg, "a">[],
-): HtmlElement<Msg, "ul"> => {
+  items: readonly ReturnType<Html.H<Msg>["a"]["attr"]>[],
+): ReturnType<Html.H<Msg>["ul"]["attr"]> => {
   const listed = pipe(
     items,
     Arr.map((item, index) => PillItem(html).key(index.toString()).children(item)),
@@ -24,7 +23,7 @@ const pills = <Msg>(
 export const SearchResultList = <Msg>(
   html: Html.H<Msg>,
   { songs, videos, people }: SearchResults,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const songLinks = pipe(
     songs,
     Arr.map((song) => SongLink(html, { id: song.id, title: `♪ ${song.title}` })),

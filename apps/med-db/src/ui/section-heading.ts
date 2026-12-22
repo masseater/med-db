@@ -1,22 +1,23 @@
 import { formatNumber } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Badge, Heading, Stack, Tone } from "@r_masseater/plover/ui";
-import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
+import type { verbatim } from "@r_masseater/plover";
+import { Badge, Heading, Stack, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export const SectionHeading = <Msg>(
   html: Html.H<Msg>,
   { title, count }: Readonly<{ title: LocalizedText; count?: number }>,
-): HeadingElement<Msg> =>
+): ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]> =>
   Heading(html, { level: 2, size: "md" }).children(
     title,
     pipe(
       Option.fromUndefinedOr(count),
       Option.map((shown) =>
-        Badge(html.span, { tone: Tone.secondary }).children(formatNumber(shown)),
+        Badge(html.span, { tone: tones().secondary }).children(formatNumber(shown)),
       ),
       Option.toArray,
     ),
@@ -33,7 +34,7 @@ export const Titled = <Msg>(
   html: Html.H<Msg>,
   heading: TitledHeading,
   content: View.Input<Msg>,
-): HtmlElement<Msg, "section"> =>
+): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Stack(html.section, { gap: "md" }).children(SectionHeading(html, heading), content);
 
 /** @stability experimental */
@@ -48,7 +49,7 @@ export const TitledWhenAny = <Msg, Item>(
     items: readonly Item[];
     content: (items: Arr.NonEmptyReadonlyArray<Item>) => View.Input<Msg>;
   }>,
-): readonly HtmlElement<Msg, "section">[] =>
+): readonly ReturnType<Html.H<Msg>["section"]["attr"]>[] =>
   Arr.match(items, {
     onEmpty: () => [],
     onNonEmpty: (found) => [Titled(html, { title, count: found.length }, content(found))],

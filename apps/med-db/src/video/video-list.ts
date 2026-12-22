@@ -1,7 +1,6 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Cluster, Grid, Link, Rail, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement, ImagePriority } from "@r_masseater/plover/ui";
+import type { Image } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,6 +9,10 @@ import type { VideoKind } from "#/video/video-kind.ts";
 import { KindBadge } from "./kind-badge.ts";
 import { videoHref } from "./video-link.ts";
 import { VideoThumbnail } from "./video-thumbnail.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ImagePriority = NonNullable<Parameters<typeof Image>[1]["priority"]>;
 
 /**
  * @hime5 med-db.video-list.video-card
@@ -25,7 +28,7 @@ export type VideoCard = Readonly<{
 const caption = <Msg>(
   html: Html.H<Msg>,
   { video, detail }: Readonly<{ video: VideoCard; detail: LocalizedText }>,
-): HtmlElement<Msg, "span"> =>
+): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Stack(html.span, { gap: "xs" }).children(
     Text(html.span, { bold: true, lines: 2 }).children(verbatim(video.title)),
     Text(Cluster(html.span, { gap: "sm" }), { quiet: true, size: "xs" }).children(
@@ -51,7 +54,7 @@ const VideoItem = <Msg>(
     detail,
     priority,
   }: Readonly<{ video: VideoCard; detail: LocalizedText; priority: ImagePriority }>,
-): HtmlElement<Msg, "li"> => {
+): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const thumbnail = VideoThumbnail(html, { src: video.thumbnailUrl, priority });
   const link = Link(html, { href: videoHref(video.id), quiet: true }).children(
     Stack(html.span, { gap: "sm" }).children(thumbnail, caption(html, { video, detail })),
@@ -68,7 +71,7 @@ export type ListOptions<Item> = Readonly<{
 const itemsOf = <Msg, Item extends VideoCard>(
   html: Html.H<Msg>,
   { videos, describe }: ListOptions<Item>,
-): readonly HtmlElement<Msg, "li">[] =>
+): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     videos,
     Arr.map((video, index) =>
@@ -80,12 +83,12 @@ const itemsOf = <Msg, Item extends VideoCard>(
 export const VideoRow = <Msg, Item extends VideoCard>(
   html: Html.H<Msg>,
   options: ListOptions<Item>,
-): HtmlElement<Msg, "ul"> =>
+): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   Rail(html.ul, { item: "md" }).attr("role", "list").children(itemsOf(html, options));
 
 /** @stability experimental */
 export const VideoList = <Msg, Item extends VideoCard>(
   html: Html.H<Msg>,
   options: ListOptions<Item>,
-): HtmlElement<Msg, "ul"> =>
+): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   Grid(html.ul, { min: "sm", gap: "lg" }).attr("role", "list").children(itemsOf(html, options));

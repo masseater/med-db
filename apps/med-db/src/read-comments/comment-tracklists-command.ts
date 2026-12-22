@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Layer, Schema, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { Niconico, liveNiconico } from "#/read-comments/nico/index.ts";
 import type { NicoError } from "#/read-comments/nico/index.ts";
@@ -117,10 +117,13 @@ const run = Effect.gen(function* run() {
   yield* printJson({ summary: summaryOf(outcomes) });
 });
 
-export const runCommentTracklists = (): void => {
+/**
+ * @hime5 med-db.read-comments.comment-tracklists-command.command
+ * @internal
+ */
+export const command = Command.make("comment-tracklists", {}, () =>
   Layer.build(liveNiconico).pipe(
     Effect.flatMap((context) => Effect.provideContext(run, context)),
     Effect.scoped,
-    runMain("comment-tracklists"),
-  );
-};
+  ),
+);

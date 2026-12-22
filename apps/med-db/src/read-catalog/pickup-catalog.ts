@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Array as Arr, Effect, Random, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 
@@ -34,8 +34,8 @@ const drawn: Effect.Effect<Pickup> = Effect.promise(() => import("virtual:med-db
 );
 
 /** @stability experimental */
-export class PickupCatalog extends Query.Service<PickupCatalog>()({
-  access: Access.public,
+export class PickupCatalog extends queryService<PickupCatalog>()({
+  access: publicAccess(),
   args: { round: Schema.Int },
   success: PickupJson,
   staleTime: PUBLISHED,

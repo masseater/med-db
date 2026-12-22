@@ -1,7 +1,6 @@
 import { shownList } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -12,6 +11,8 @@ import { revealed } from "#/revealed.ts";
 
 import { KeywordFilter } from "./keyword-form.ts";
 import { MoreRows } from "./more-rows.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export type ListMsg = typeof ListMessage.Type;
@@ -32,7 +33,7 @@ const typed = (keyword: string): ListMsg => ListMessage.TypedKeyword({ keyword }
 export const ListSearch = (
   html: Html.H<ListMsg>,
   { label, keyword }: Readonly<{ label: LocalizedText; keyword: string | undefined }>,
-): HtmlElement<ListMsg, "div"> =>
+): ReturnType<Html.H<ListMsg>["div"]["attr"]> =>
   html.div.children(
     KeywordFilter(html, { label, keyword, typed, submitted: ListMessage.SubmittedKeyword() }),
   );
@@ -44,7 +45,7 @@ export const ListResults = <Item, Failure>(
 ): View.Content<ListMsg> =>
   shownList(html, result, {
     empty: messages.text("none"),
-    ready: (items): HtmlElement<ListMsg, "div"> => {
+    ready: (items): ReturnType<Html.H<ListMsg>["div"]["attr"]> => {
       const revealedRows = revealed(filter(items), shown);
       const more = MoreRows(html, {
         shown,

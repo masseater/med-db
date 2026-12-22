@@ -2,7 +2,7 @@
 
 ![Med DB logo](.github/logo.svg)
 
-Med DB is a database of which songs and videos were used in [Niconico](https://www.nicovideo.jp) medleys and collaborations and who made their parts, and anyone can read it on its own subdomain of [masseater.dev](https://masseater.dev). This repository holds the data files, the code that builds them into pages, and a tool that finds tracklists in the comments of videos that have no part list yet.
+Med DB is a database of which songs and videos were used in [Niconico](https://www.nicovideo.jp) medleys and collaborations and who made their parts, and anyone can read it on [its own subdomain of masseater.dev](https://med-db.masseater.dev). This repository holds the data files, the code that builds them into pages, and a tool that finds tracklists in the comments of videos that have no part list yet.
 
 ## Usage
 

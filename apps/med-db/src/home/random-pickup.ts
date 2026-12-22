@@ -1,7 +1,5 @@
 import { verbatim, NearEnd } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Button, Cluster, Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -10,6 +8,8 @@ import type { Pickup } from "#/catalog-views/index.ts";
 import { messages } from "#/messages.ts";
 import { SectionHeading } from "#/ui/index.ts";
 import { VideoRow } from "#/video/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.random-pickup.posted */
 type Posted = Readonly<{ uploader: string | null; publishedAt: string | null }>;
@@ -33,7 +33,7 @@ export type PickupOptions<Msg> = Readonly<{
 export const RandomPickup = <Msg>(
   html: Html.H<Msg>,
   { drawn, reached, redraw }: PickupOptions<Msg>,
-): HtmlElement<Msg, "section"> => {
+): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const { videos } = pipe(
     drawn,
     Option.getOrElse((): Pickup => ({ videos: [] })),

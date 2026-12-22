@@ -1,5 +1,5 @@
 import { pages } from "@r_masseater/plover";
-import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/workers-otel/security-headers";
+import { embeddedVideoSources } from "@r_masseater/workers-otel/security-headers";
 import { data as prerendered } from "virtual:med-db/pages";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -22,7 +22,7 @@ export const app = pages(AppRoute, {
   theme,
   site: SITE,
   visibility: VISIBILITY,
-  csp: EMBEDDED_VIDEO_SOURCES,
+  csp: embeddedVideoSources(),
   prerender: prerendered,
   published: true,
 });

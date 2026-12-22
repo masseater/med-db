@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { EmptyState } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -14,7 +13,7 @@ import { VideoList } from "#/video/index.ts";
 export const SetlistSection = <Msg>(
   html: Html.H<Msg>,
   video: VideoDetail,
-): HtmlElement<Msg, "section"> => {
+): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const content = Arr.match(video.parts, {
     onEmpty: () => EmptyState(html, { title: messages.text("setlistEmpty") }),
     onNonEmpty: (parts) => Setlist(html, { source: video, parts }),
@@ -26,7 +25,7 @@ export const SetlistSection = <Msg>(
 export const QuotedBySection = <Msg>(
   html: Html.H<Msg>,
   video: VideoDetail,
-): readonly HtmlElement<Msg, "section">[] =>
+): readonly ReturnType<Html.H<Msg>["section"]["attr"]>[] =>
   TitledWhenAny(html, {
     title: messages.text("quotedBy"),
     items: video.quotedBy,

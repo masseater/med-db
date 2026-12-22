@@ -1,7 +1,5 @@
 import { formatNumber, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Badge, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Badge, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,6 +10,8 @@ import { SongLink } from "#/song/index.ts";
 import { Accent, Cell, DataTable, MoreRows, Row, Titled, messages } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
 import { VideoLink } from "#/video/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const roleLabel = (role: Credit["role"]): LocalizedText =>
   ({
@@ -28,16 +28,20 @@ export const creditHeadings = (): readonly LocalizedText[] => [
   messages.text("role"),
 ];
 
+/** @hime5 med-db.credit-row.role-tone */
 const ROLE_TONE = {
   audio: Accent.cyan,
   video: Accent.pink,
-  other: Tone.secondary,
+  other: tones().secondary,
 } as const;
 
 /** @stability experimental */
 export type Credit = PersonDetail["credits"][number];
 
-const songCell = <Msg>(html: Html.H<Msg>, part: Credit["part"]): HtmlElement<Msg, "td"> =>
+const songCell = <Msg>(
+  html: Html.H<Msg>,
+  part: Credit["part"],
+): ReturnType<Html.H<Msg>["td"]["attr"]> =>
   Cell(html, "default").children(
     Option.match(Option.fromNullOr(part.song), {
       onNone: () => verbatim(part.label ?? ""),
@@ -65,7 +69,7 @@ export type RevealMsg = typeof RevealMessage.Type;
 export const PersonCredits = (
   html: Html.H<RevealMsg>,
   { person, count }: Readonly<{ person: PersonDetail; count: number }>,
-): HtmlElement<RevealMsg, "section"> => {
+): ReturnType<Html.H<RevealMsg>["section"]["attr"]> => {
   const { shown, hasMore } = revealed(person.credits, count);
   const rows = pipe(
     shown,

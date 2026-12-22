@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@r_masseater/plover";
 import { settled } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -11,6 +11,8 @@ import { VideoList } from "#/video/index.ts";
 
 import { Hero } from "./hero.ts";
 import { RandomPickup } from "./random-pickup.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.home-page.home-message */
 const HomeMessage = UiSchema.TaggedEnum({ ToggledDanmaku: {}, ReachedPickup: {}, Redrew: {} });

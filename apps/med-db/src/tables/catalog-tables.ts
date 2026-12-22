@@ -1,6 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,6 +8,8 @@ import { PersonLink } from "#/person/index.ts";
 import { SongLink } from "#/song/index.ts";
 import { Cell, DataTable, Row } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const songHeadings = (): readonly LocalizedText[] => [
   messages.text("songsTitle"),
@@ -30,7 +30,7 @@ const songRow = <Msg>(html: Html.H<Msg>, song: SongSummary): HtmlRow<Msg> =>
 export const SongsTable = <Msg>(
   html: Html.H<Msg>,
   { label, songs }: Readonly<{ label: LocalizedText; songs: readonly SongSummary[] }>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const rows = pipe(
     songs,
     Arr.map((song) => songRow(html, song)),
@@ -55,7 +55,7 @@ const personRow = <Msg>(html: Html.H<Msg>, person: PersonSummary): HtmlRow<Msg> 
 export const PeopleTable = <Msg>(
   html: Html.H<Msg>,
   { label, people }: Readonly<{ label: LocalizedText; people: readonly PersonSummary[] }>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const rows = pipe(
     people,
     Arr.map((person) => personRow(html, person)),

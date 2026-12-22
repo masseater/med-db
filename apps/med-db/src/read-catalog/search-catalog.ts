@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 
@@ -42,8 +42,8 @@ const searched = ({ keyword }: Readonly<{ keyword: string }>): Effect.Effect<Sea
   );
 
 /** @stability experimental */
-export class SearchCatalog extends Query.Service<SearchCatalog>()({
-  access: Access.public,
+export class SearchCatalog extends queryService<SearchCatalog>()({
+  access: publicAccess(),
   args: { keyword: Schema.String },
   success: SearchResultsJson,
   staleTime: SEARCHED,

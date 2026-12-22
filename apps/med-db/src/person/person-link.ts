@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Link } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -9,7 +8,7 @@ import { AppRoute } from "#/routes/index.ts";
 export const PersonLink = <Msg>(
   html: Html.H<Msg>,
   { id, name }: Readonly<{ id: number; name: string }>,
-): HtmlElement<Msg, "a"> =>
+): ReturnType<Html.H<Msg>["a"]["attr"]> =>
   Link(html, { href: AppRoute.print(AppRoute.Person({ params: { id } })), quiet: true })
     .attr("translate", "no")
     .children(verbatim(name));

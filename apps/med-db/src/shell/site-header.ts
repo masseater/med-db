@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import {
   Badge,
   Band,
@@ -8,10 +7,9 @@ import {
   NavigationLinks,
   Sticky,
   Text,
-  Tone,
+  tones,
   Visible,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Predicate, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -21,6 +19,8 @@ import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { AppRouteType } from "#/routes/index.ts";
 import { SiteSearch } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.site-header.play-mark */
 const PLAY_MARK = "▶";
@@ -50,8 +50,8 @@ const navItems = (): readonly NavItem[] => [
   },
 ];
 
-const logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> => {
-  const mark = Badge(html.span, { tone: Tone.primary })
+const logo = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["a"]["attr"]> => {
+  const mark = Badge(html.span, { tone: tones().primary })
     .attr("aria-hidden", "true")
     .children(PLAY_MARK);
   const name = Text(html.span, { display: true, size: "lg" }).children(verbatim(SITE_NAME));
@@ -84,7 +84,10 @@ const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): View.Child<Msg> =>
     },
   });
 
-const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "search"> => {
+const search = <Msg>(
+  html: Html.H<Msg>,
+  route: AppRouteType,
+): ReturnType<Html.H<Msg>["search"]["attr"]> => {
   const form = SiteSearch(html);
   if (Predicate.isTagged(route, "Home")) {
     return Visible(form, { from: "sm" });
@@ -96,14 +99,14 @@ const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "
 export const SiteHeader = <Msg>(
   html: Html.H<Msg>,
   route: AppRouteType,
-): HtmlElement<Msg, "header"> =>
+): ReturnType<Html.H<Msg>["header"]["attr"]> =>
   Sticky(Band(html.header), { offset: "none" }).children(
     Cluster(html.div, { gap: "lg" }).children(logo(html), nav(html, route)),
     search(html, route),
   );
 
 /** @stability experimental */
-export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> =>
+export const SiteFooter = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["footer"]["attr"]> =>
   Text(Band(html.footer, { edge: "start" }), { quiet: true, size: "sm" }).children(
     verbatim(SITE_NAME),
   );

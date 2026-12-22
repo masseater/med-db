@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import {
   ColumnHeadings,
   Table,
@@ -6,11 +6,12 @@ import {
   TableCell,
   TableRow,
   Text,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 med-db.data-table.cell-variant
@@ -19,9 +20,12 @@ import type { Html } from "effect/ui/html";
 export type CellVariant = "default" | "count" | "number" | "muted";
 
 /** @stability experimental */
-export const Cell = <Msg>(html: Html.H<Msg>, variant: CellVariant): HtmlElement<Msg, "td"> => {
+export const Cell = <Msg>(
+  html: Html.H<Msg>,
+  variant: CellVariant,
+): ReturnType<Html.H<Msg>["td"]["attr"]> => {
   if (variant === "count") {
-    return Text(TableCell(html, { numeric: true }), { tone: Tone.primary, bold: true });
+    return Text(TableCell(html, { numeric: true }), { tone: tones().primary, bold: true });
   }
   if (variant === "number") {
     return TableCell(html, { numeric: true });
@@ -33,7 +37,7 @@ export const Cell = <Msg>(html: Html.H<Msg>, variant: CellVariant): HtmlElement<
 };
 
 /** @stability experimental */
-export type HtmlRow<Msg> = HtmlElement<Msg, "tr">;
+export type HtmlRow<Msg> = ReturnType<Html.H<Msg>["tr"]["attr"]>;
 
 /** @stability experimental */
 export const Row = <Msg>(html: Html.H<Msg>): HtmlRow<Msg> => TableRow(html);
@@ -48,9 +52,9 @@ export const DataTable = <Msg>(
   }: Readonly<{
     label: LocalizedText;
     headings: readonly LocalizedText[];
-    rows: readonly HtmlElement<Msg, "tr">[];
+    rows: readonly ReturnType<Html.H<Msg>["tr"]["attr"]>[];
   }>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const columns = pipe(
     headings,
     Arr.map((heading) => ({ key: heading, label: heading })),

@@ -1,6 +1,5 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Cluster, Grid, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,12 +8,17 @@ import { messages } from "#/messages.ts";
 import { SongLink } from "#/song/index.ts";
 import { PillItem, Titled, TitledWhenAny } from "#/ui/index.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
 /** @stability experimental */
 export type Neighbors = SongDetail["neighbors"];
 
 type Counted = Neighbors["before"][number];
 
-const chip = <Msg>(html: Html.H<Msg>, { id, title, count }: Counted): HtmlElement<Msg, "li"> =>
+const chip = <Msg>(
+  html: Html.H<Msg>,
+  { id, title, count }: Counted,
+): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   PillItem(html)
     .key(id.toString())
     .children(
@@ -27,7 +31,7 @@ const chip = <Msg>(html: Html.H<Msg>, { id, title, count }: Counted): HtmlElemen
 const chips = <Msg>(
   html: Html.H<Msg>,
   { label, neighbors }: Readonly<{ label: LocalizedText; neighbors: readonly Counted[] }>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const items = pipe(
     neighbors,
     Arr.map((neighbor) => chip(html, neighbor)),
@@ -50,7 +54,7 @@ const chips = <Msg>(
 export const AdjacentSongs = <Msg>(
   html: Html.H<Msg>,
   neighbors: Neighbors,
-): HtmlElement<Msg, "section"> => {
+): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const counted = messages.text("countedFrom", { count: neighbors.orderedVideos });
   const sides = Grid(html.div, { columns: 2, gap: "lg" }).children(
     chips(html, { label: messages.text("before"), neighbors: neighbors.before }),
@@ -70,7 +74,7 @@ export const AdjacentSongs = <Msg>(
 export const LayeredSongs = <Msg>(
   html: Html.H<Msg>,
   neighbors: Neighbors,
-): readonly HtmlElement<Msg, "section">[] =>
+): readonly ReturnType<Html.H<Msg>["section"]["attr"]>[] =>
   TitledWhenAny(html, {
     title: messages.text("songLayered"),
     items: neighbors.layered,
