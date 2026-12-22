@@ -1,5 +1,9 @@
 import { defineTheme } from "@r_masseater/plover/theme";
-import type { OklchColor, TonePair } from "@r_masseater/plover/theme";
+import type { oklch, palettesFromSeed } from "@r_masseater/plover/theme";
+
+type OklchColor = ReturnType<typeof oklch>;
+
+type TonePair = ReturnType<typeof palettesFromSeed>["light"]["card"];
 
 /**
  * @hime5 med-db.theme.accent

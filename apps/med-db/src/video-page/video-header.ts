@@ -1,7 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { ButtonLink, Heading, Split, Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,7 +10,12 @@ import { KindBadge, embedUrl, watchUrl } from "#/video/index.ts";
 
 import { VideoPlayer } from "./video-player.ts";
 
-const watchLink = <Msg>(html: Html.H<Msg>, video: VideoDetail): readonly HtmlElement<Msg, "a">[] =>
+type LocalizedText = ReturnType<typeof verbatim>;
+
+const watchLink = <Msg>(
+  html: Html.H<Msg>,
+  video: VideoDetail,
+): readonly ReturnType<Html.H<Msg>["a"]["attr"]>[] =>
   pipe(
     watchUrl({ target: video, start: Option.none() }),
     Option.filter(() => Option.isNone(embedUrl(video))),
@@ -27,7 +30,10 @@ const watchLink = <Msg>(html: Html.H<Msg>, video: VideoDetail): readonly HtmlEle
 const dataOf = (value: string | null): Option.Option<LocalizedText> =>
   Option.map(Option.fromNullOr(value), (shown) => verbatim(shown));
 
-const summary = <Msg>(html: Html.H<Msg>, video: VideoDetail): HtmlElement<Msg, "div"> =>
+const summary = <Msg>(
+  html: Html.H<Msg>,
+  video: VideoDetail,
+): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "sm", align: "start" }).children(
     KindBadge(html, video.kind),
     Heading(html, { level: 1, size: "lg" }).attr("translate", "no").children(verbatim(video.title)),
@@ -40,7 +46,7 @@ const summary = <Msg>(html: Html.H<Msg>, video: VideoDetail): HtmlElement<Msg, "
 export const VideoHeader = <Msg>(
   html: Html.H<Msg>,
   { video, playing, play }: Readonly<{ video: VideoDetail; playing: boolean; play: Msg }>,
-): HtmlElement<Msg, "header"> => {
+): ReturnType<Html.H<Msg>["header"]["attr"]> => {
   const player = html.div.children(VideoPlayer(html, { video, playing, play }));
   return Split(html.header, { side: "end", width: "xl", gap: "lg" }).children(
     player,

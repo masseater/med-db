@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Badge, Cluster, Link, Stack, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Badge, Cluster, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -22,14 +21,14 @@ const facts = () =>
 export const PartFacts = <Msg>(
   html: Html.H<Msg>,
   part: PartRow,
-): readonly HtmlElement<Msg, "span">[] =>
+): readonly ReturnType<Html.H<Msg>["span"]["attr"]>[] =>
   pipe(
     facts(),
     Arr.flatMap(({ key, label }) =>
       pipe(
         Option.fromNullOr(part[key]),
         Option.map((value) =>
-          Badge(html.span, { tone: Tone.secondary })
+          Badge(html.span, { tone: tones().secondary })
             .key(key)
             .children(
               Text(html.span, { quiet: true }).children(label),
@@ -45,7 +44,7 @@ export const PartFacts = <Msg>(
 export const PartTitle = <Msg>(
   html: Html.H<Msg>,
   { song, label }: Readonly<{ song: Named | null; label: string | null }>,
-): HtmlElement<Msg, "span"> =>
+): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Option.match(Option.fromNullOr(song), {
     onNone: () => Text(html.span, { bold: true }).children(verbatim(label ?? "")),
     onSome: (found) =>
@@ -59,12 +58,12 @@ export const PartTitle = <Msg>(
 export const PartQuote = <Msg>(
   html: Html.H<Msg>,
   video: Named | null,
-): readonly HtmlElement<Msg, "span">[] =>
+): readonly ReturnType<Html.H<Msg>["span"]["attr"]>[] =>
   pipe(
     Option.fromNullOr(video),
     Option.map((found) =>
       Text(Cluster(html.span, { gap: "sm", align: "center" }), { size: "sm" }).children(
-        Badge(html.span, { tone: Tone.accent }).children(messages.text("quoted")),
+        Badge(html.span, { tone: tones().accent }).children(messages.text("quoted")),
         VideoLink(html, found),
       ),
     ),
@@ -75,7 +74,7 @@ export const PartQuote = <Msg>(
 export const PartStaff = <Msg>(
   html: Html.H<Msg>,
   { part, role }: Readonly<{ part: PartRow; role: StaffRole }>,
-): readonly HtmlElement<Msg, "span">[] =>
+): readonly ReturnType<Html.H<Msg>["span"]["attr"]>[] =>
   pipe(
     part.staff,
     Arr.filter((credit) => credit.role === role),
@@ -84,7 +83,7 @@ export const PartStaff = <Msg>(
       Text(Cluster(html.span, { gap: "sm", align: "center" }), { size: "sm" })
         .key(role)
         .children(
-          Badge(html.span, { tone: Tone.secondary }).children(staffRoleLabel(role)),
+          Badge(html.span, { tone: tones().secondary }).children(staffRoleLabel(role)),
           ...pipe(
             credits,
             Arr.map(({ person }) => PersonLink(html, person).key(person.id.toString())),
@@ -98,12 +97,14 @@ export const PartStaff = <Msg>(
 export const PartStart = <Msg>(
   html: Html.H<Msg>,
   start: Option.Option<PartStartLink>,
-): readonly (HtmlElement<Msg, "span"> | HtmlElement<Msg, "a">)[] =>
+): readonly (ReturnType<Html.H<Msg>["span"]["attr"]> | ReturnType<Html.H<Msg>["a"]["attr"]>)[] =>
   pipe(
     start,
     Option.map(({ label, href }) =>
       Option.match(href, {
-        onNone: (): HtmlElement<Msg, "span"> | HtmlElement<Msg, "a"> =>
+        onNone: ():
+          | ReturnType<Html.H<Msg>["span"]["attr"]>
+          | ReturnType<Html.H<Msg>["a"]["attr"]> =>
           Badge(html.span, { tone: "screen" }).children(verbatim(label)),
         onSome: (url) =>
           Badge(Link(html, { href: url, external: true }), { tone: "screen" }).children(

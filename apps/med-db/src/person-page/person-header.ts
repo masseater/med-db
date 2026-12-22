@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Heading, Surface, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { PersonDetail } from "#/catalog-views/index.ts";
@@ -10,14 +9,14 @@ import { NameLine, messages } from "#/ui/index.ts";
 const aliasLine = <Msg>(
   html: Html.H<Msg>,
   person: PersonDetail,
-): readonly HtmlElement<Msg, "p">[] =>
+): readonly ReturnType<Html.H<Msg>["p"]["attr"]>[] =>
   NameLine(html, person.aliases, (names) => messages.text("aliases", { names }));
 
 /** @stability experimental */
 export const PersonHeader = <Msg>(
   html: Html.H<Msg>,
   person: PersonDetail,
-): HtmlElement<Msg, "header"> =>
+): ReturnType<Html.H<Msg>["header"]["attr"]> =>
   Surface(html.header, { tone: "screen", padding: "lg", gap: "sm" }).children(
     Text(html.span, { tone: Accent.pink, size: "sm", bold: true }).children(
       messages.text("personKicker"),

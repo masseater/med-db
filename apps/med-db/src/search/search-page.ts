@@ -1,6 +1,5 @@
 import { shown } from "@r_masseater/plover";
 import { Heading, Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -19,7 +18,10 @@ const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }>
     Option.getOrUndefined,
   );
 
-const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "div"> => {
+const searchBox = <Msg>(
+  html: Html.H<Msg>,
+  keyword: string,
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const form = KeywordForm(html, {
     action: AppRoute.print(AppRoute.Search({ search: {} })),
     label: messages.text("searchLabel"),

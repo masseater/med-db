@@ -1,5 +1,4 @@
 import { ButtonLink, Rail } from "@r_masseater/plover/ui";
-import type { ButtonVariant, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -7,6 +6,8 @@ import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { VIDEO_KINDS, kindLabel } from "#/video/index.ts";
 import type { VideoKind } from "#/video/index.ts";
+
+type ButtonVariant = NonNullable<Parameters<typeof ButtonLink>[1]["variant"]>;
 
 /** @hime5 med-db.kind-filter.chip */
 type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: boolean }>;
@@ -17,7 +18,10 @@ const variantOf = (selected: boolean): ButtonVariant =>
 const kindHref = (kind: Option.Option<VideoKind>): string =>
   AppRoute.print(AppRoute.Videos({ search: { kind: Option.getOrUndefined(kind) } }));
 
-const chip = <Msg>(html: Html.H<Msg>, { kind, label, selected }: Chip): HtmlElement<Msg, "li"> => {
+const chip = <Msg>(
+  html: Html.H<Msg>,
+  { kind, label, selected }: Chip,
+): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const link = ButtonLink(html, { href: kindHref(kind), size: "sm", variant: variantOf(selected) })
     .attrs({
       "aria-current": Bool.match(selected, {
@@ -49,7 +53,7 @@ const chipsOf = (current: VideoKind | undefined): readonly Chip[] => [
 export const KindFilter = <Msg>(
   html: Html.H<Msg>,
   current: VideoKind | undefined,
-): HtmlElement<Msg, "nav"> => {
+): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const chips = pipe(
     chipsOf(current),
     Arr.map((shown) => chip(html, shown)),

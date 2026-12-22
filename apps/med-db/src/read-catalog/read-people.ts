@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 
 import { PersonSummariesJson } from "#/catalog-views/index.ts";
 import { PUBLISHED } from "#/read-catalog/freshness.ts";
@@ -7,8 +7,8 @@ import { PUBLISHED } from "#/read-catalog/freshness.ts";
 const MOST_PEOPLE = 5000;
 
 /** @stability experimental */
-export class ReadPeople extends Query.Service<ReadPeople>()({
-  access: Access.public,
+export class ReadPeople extends queryService<ReadPeople>()({
+  access: publicAccess(),
   success: PersonSummariesJson,
   maxItems: MOST_PEOPLE,
   staleTime: PUBLISHED,

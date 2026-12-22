@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -10,6 +10,8 @@ import { messages, ListResults, ListSearch, PageRows, PageTitle } from "#/ui/ind
 import { VideoList } from "#/video/index.ts";
 
 import { KindFilter } from "./kind-filter.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const describe = ({
   uploader,

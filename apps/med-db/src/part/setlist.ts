@@ -1,6 +1,5 @@
 import { formatNumber, verbatim } from "@r_masseater/plover";
 import { Badge, Cluster, List, Stack, Surface, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -27,7 +26,7 @@ const markColor = (position: number): (typeof MARK_COLORS)[number] =>
 const textOf = <Msg>(
   html: Html.H<Msg>,
   { text, quiet }: Readonly<{ text: string | null; quiet: boolean }>,
-): readonly HtmlElement<Msg, "span">[] =>
+): readonly ReturnType<Html.H<Msg>["span"]["attr"]>[] =>
   pipe(
     Option.fromNullOr(text),
     Option.map((shown) =>
@@ -39,7 +38,7 @@ const textOf = <Msg>(
 const heading = <Msg>(
   html: Html.H<Msg>,
   { part, source }: Readonly<{ part: PartRow; source: Watchable }>,
-): HtmlElement<Msg, "span"> => {
+): ReturnType<Html.H<Msg>["span"]["attr"]> => {
   const start = PartStart(html, partStart({ source, startSec: part.startSec }));
   const title = Stack(html.span, { gap: "xs" }).children(
     PartTitle(html, part),
@@ -48,8 +47,8 @@ const heading = <Msg>(
   return Cluster(html.span, { gap: "sm", align: "start" }).children(start, title);
 };
 
-const facts = <Msg>(html: Html.H<Msg>, part: PartRow): HtmlElement<Msg, "span"> => {
-  const staff = (role: StaffRole): readonly HtmlElement<Msg, "span">[] =>
+const facts = <Msg>(html: Html.H<Msg>, part: PartRow): ReturnType<Html.H<Msg>["span"]["attr"]> => {
+  const staff = (role: StaffRole): readonly ReturnType<Html.H<Msg>["span"]["attr"]>[] =>
     PartStaff(html, { part, role });
   return Cluster(html.span, { gap: "sm", align: "center" }).children(
     PartFacts(html, part),
@@ -62,7 +61,7 @@ const facts = <Msg>(html: Html.H<Msg>, part: PartRow): HtmlElement<Msg, "span"> 
 const body = <Msg>(
   html: Html.H<Msg>,
   { part, source }: Readonly<{ part: PartRow; source: Watchable }>,
-): HtmlElement<Msg, "span"> =>
+): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Stack(html.span, { gap: "sm" }).children(
     heading(html, { part, source }),
     facts(html, part),
@@ -70,7 +69,7 @@ const body = <Msg>(
     textOf(html, { text: part.comment, quiet: false }),
   );
 
-const mark = <Msg>(html: Html.H<Msg>, position: number): HtmlElement<Msg, "span"> =>
+const mark = <Msg>(html: Html.H<Msg>, position: number): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Badge(Text(html.span, { display: true }), { tone: markColor(position) }).children(
     formatNumber(position),
   );
@@ -78,7 +77,7 @@ const mark = <Msg>(html: Html.H<Msg>, position: number): HtmlElement<Msg, "span"
 const SetlistItem = <Msg>(
   html: Html.H<Msg>,
   { part, source }: Readonly<{ part: PartRow; source: Watchable }>,
-): HtmlElement<Msg, "li"> =>
+): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Cluster(html.li, { gap: "md", align: "start", nowrap: true, padding: "md" })
     .key(part.id.toString())
     .children(mark(html, part.position), body(html, { part, source }));
@@ -87,7 +86,7 @@ const SetlistItem = <Msg>(
 export const Setlist = <Msg>(
   html: Html.H<Msg>,
   { source, parts }: Readonly<{ source: Watchable; parts: readonly PartRow[] }>,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const items = pipe(
     parts,
     Arr.map((part) => SetlistItem(html, { part, source })),

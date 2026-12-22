@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Table, TableBody } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,7 +11,7 @@ import { Cell, Row } from "#/ui/index.ts";
 export const SongFacts = <Msg>(
   html: Html.H<Msg>,
   facts: SongDetail["facts"],
-): readonly HtmlElement<Msg, "div">[] =>
+): readonly ReturnType<Html.H<Msg>["div"]["attr"]>[] =>
   pipe(
     Option.liftPredicate(facts, Arr.isReadonlyArrayNonEmpty),
     Option.map((shown) => {

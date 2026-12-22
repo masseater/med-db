@@ -1,1 +1,1 @@
-export { runCommentTracklists } from "./comment-tracklists-command.ts";
+export { command } from "./comment-tracklists-command.ts";

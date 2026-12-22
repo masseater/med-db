@@ -1,8 +1,10 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 
 import { STAFF_ROLE } from "#/catalog/index.ts";
 import type { StaffRole } from "#/catalog/index.ts";
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 med-db.part.named */
 export type Named = Readonly<{ id: number; title: string }>;

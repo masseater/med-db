@@ -1,5 +1,4 @@
-import { Badge, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Badge, tones } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { Accent } from "#/theme.ts";
@@ -10,9 +9,12 @@ const KIND_TONE = {
   medley: Accent.pink,
   collab: Accent.cyan,
   single: Accent.green,
-  other: Tone.secondary,
+  other: tones().secondary,
 } as const satisfies Readonly<Record<VideoKind, string>>;
 
 /** @stability experimental */
-export const KindBadge = <Msg>(html: Html.H<Msg>, kind: VideoKind): HtmlElement<Msg, "span"> =>
+export const KindBadge = <Msg>(
+  html: Html.H<Msg>,
+  kind: VideoKind,
+): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Badge(html.span, { tone: KIND_TONE[kind] }).children(kindLabel(kind));
