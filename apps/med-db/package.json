@@ -20,7 +20,6 @@
     "@capsizecss/core": "catalog:",
     "@capsizecss/metrics": "catalog:",
     "@cloudflare/workers-types": "catalog:",
-    "@distilled.cloud/cloudflare": "catalog:stack",
     "@effect/opentelemetry": "catalog:",
     "@effect/platform-node": "catalog:",
     "@effect/platform-node-shared": "catalog:",
