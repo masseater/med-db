@@ -31,4 +31,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+    uses: masseater/ecosystems/.github/workflows/finished.yml@b52938c9ca60211bb4eb402fb447702f2ef5a36b
