@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
 /** @hime5 med-db.files.none */
 const NONE = 0;
@@ -6,8 +6,22 @@ const NONE = 0;
 /** @hime5 med-db.files.id */
 const Id = Schema.Int.check(Schema.isGreaterThan(NONE));
 
+/** @hime5 med-db.files.html-escapes */
+const HTML_ESCAPES = ["&amp;", "&lt;", "&gt;", "&quot;", "&apos;", "&nbsp;", "&#"];
+
+const hasNoEscape = (text: string): boolean =>
+  !pipe(
+    HTML_ESCAPES,
+    Arr.some((escape) => Str.includes(escape)(text)),
+  );
+
+/** @hime5 med-db.files.plain-text */
+const PlainText = Schema.NonEmptyString.check(
+  Schema.makeFilter(hasNoEscape, { expected: "the characters themselves, not HTML escapes" }),
+);
+
 /** @hime5 med-db.files.text */
-const Text = Schema.optionalKey(Schema.NonEmptyString);
+const Text = Schema.optionalKey(PlainText);
 
 /** @hime5 med-db.files.seconds */
 const Seconds = Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(NONE)));
@@ -51,7 +65,7 @@ const PartFile = Schema.Struct({
 
 /** @hime5 med-db.files.video-file */
 export const VideoFile = Schema.Struct({
-  title: Schema.NonEmptyString,
+  title: PlainText,
   kind: Schema.Literals(VIDEO_KINDS),
   videoId: Text,
   url: Schema.NonEmptyString,
@@ -64,14 +78,14 @@ export const VideoFile = Schema.Struct({
 });
 
 /** @hime5 med-db.files.fact */
-const Fact = Schema.Struct({ name: Schema.NonEmptyString, value: Schema.NonEmptyString });
+const Fact = Schema.Struct({ name: PlainText, value: PlainText });
 
 /** @hime5 med-db.files.aliases */
-const Aliases = Schema.NonEmptyString.pipe(Schema.Array, Schema.optionalKey);
+const Aliases = PlainText.pipe(Schema.Array, Schema.optionalKey);
 
 /** @hime5 med-db.files.song-file */
 export const SongFile = Schema.Struct({
-  title: Schema.NonEmptyString,
+  title: PlainText,
   artist: Text,
   url: Text,
   genre: Text,
@@ -81,7 +95,7 @@ export const SongFile = Schema.Struct({
 });
 
 /** @hime5 med-db.files.person-file */
-export const PersonFile = Schema.Struct({ name: Schema.NonEmptyString, aliases: Aliases });
+export const PersonFile = Schema.Struct({ name: PlainText, aliases: Aliases });
 
 export type WithId<File> = File & Readonly<{ id: number }>;
 
