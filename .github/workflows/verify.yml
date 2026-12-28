@@ -15,12 +15,14 @@ env:
 
 jobs:
   verify:
+    name: verify
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       id-token: write
     concurrency:
-      group: verify-${{ github.ref }}
+      group: verify-${{ github.ref }}-${{ github.event_name }}
     env:
       OTEL_TRACES_EXPORTER: otlp
       OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
@@ -28,11 +30,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+      - uses: masseater/ecosystems/.github/shared-actions/setup@404b3f93124ca8da2e7e27fe411cd612a09fe294
         with:
           cache: "true"
           toolchain: tools
-      - uses: masseater/ecosystems/.github/shared-actions/verify@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+      - uses: masseater/ecosystems/.github/shared-actions/verify@404b3f93124ca8da2e7e27fe411cd612a09fe294
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -41,11 +43,12 @@ jobs:
           shard: "0"
           shards: "1"
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@404b3f93124ca8da2e7e27fe411cd612a09fe294
         with:
           suffix: ""
 
   deploy:
+    name: deploy
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -59,10 +62,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@404b3f93124ca8da2e7e27fe411cd612a09fe294
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+      - uses: masseater/ecosystems/.github/shared-actions/setup@404b3f93124ca8da2e7e27fe411cd612a09fe294
         with:
           cache: "true"
           toolchain: none
@@ -74,4 +77,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@99d67c0aca1c07fee654cbff1ed014ba87c1f5f8
+    uses: masseater/ecosystems/.github/workflows/finished.yml@404b3f93124ca8da2e7e27fe411cd612a09fe294
