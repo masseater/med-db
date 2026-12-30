@@ -20,10 +20,10 @@ catalog:
   "@fontsource/m-plus-rounded-1c": 6.0.0
   "@opentelemetry/api": 1.10.0
   "@opentelemetry/exporter-trace-otlp-http": 0.303.0
-  "@r_masseater/cloudflare-site": 0.7.3
-  "@r_masseater/msch": 0.216.3
+  "@r_masseater/cloudflare-site": 0.7.5
+  "@r_masseater/msch": 0.216.5
   "@r_masseater/node-repo": 0.21.3
-  "@r_masseater/plover": 0.11.0
+  "@r_masseater/plover": 0.12.1
   "@r_masseater/quinvaro": 0.5.5
   "@r_masseater/workers-otel": 0.23.1
   "@resvg/resvg-js": 2.6.2
