@@ -1,4 +1,4 @@
-import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, flow, Number as Num, Option, pipe } from "effect";
 
 import { VIDEO_KIND_LABEL } from "./files.ts";
 import type { CatalogFiles, StaffRole, VideoKind } from "./files.ts";
@@ -82,14 +82,13 @@ export interface PageTitles {
   readonly person: ReadonlyMap<number, string>;
 }
 
-const orNull = <Value>(value: Value | undefined): Value | null =>
-  Option.getOrNull(Option.fromUndefinedOr(value));
-
-/** @hime5 med-db.catalog.none */
-const NONE: readonly never[] = [];
-
 const listOf = <Value>(value: readonly Value[] | undefined): readonly Value[] =>
-  Option.getOrElse(Option.fromUndefinedOr(value), () => NONE);
+  Option.getOrElse(Option.fromUndefinedOr(value), (): readonly Value[] => []);
+
+const orNull: <Value>(value: Value | undefined) => Value | null = flow(
+  Option.fromUndefinedOr,
+  Option.getOrNull,
+);
 
 const videoRow = ({ parts: _parts, ...video }: VideoInput): VideoRow => ({
   id: video.id,
@@ -104,14 +103,11 @@ const videoRow = ({ parts: _parts, ...video }: VideoInput): VideoRow => ({
   partsOrdered: video.partsOrdered === true,
 });
 
-/** @hime5 med-db.catalog.first */
-const FIRST = 1;
-
 const partRow =
   (videoId: number) =>
   (part: PartInput, index: number): Omit<PartRow, "id"> => ({
     videoId,
-    position: index + FIRST,
+    position: Num.increment(index),
     songId: orNull(part.song),
     refVideoId: orNull(part.refVideo),
     label: orNull(part.label),
@@ -130,7 +126,7 @@ const partRow =
 const numbered = (parts: readonly Omit<PartRow, "id">[]): readonly PartRow[] =>
   pipe(
     parts,
-    Arr.map((part, index) => ({ ...part, id: index + FIRST })),
+    Arr.map((part, index) => ({ ...part, id: Num.increment(index) })),
   );
 
 const byId = <Row extends Readonly<{ id: number }>>(
@@ -176,8 +172,8 @@ const creditsOf = (parts: readonly PartRow[]): ReadonlyMap<number, readonly Cred
 /** @hime5 med-db.catalog.named */
 type Named = Readonly<{ kind: keyof PageTitles; id: number; name: string; detail: string }>;
 
-/** @hime5 med-db.catalog.single */
-const SINGLE = 1;
+/** @hime5 med-db.catalog.unshared */
+const UNSHARED = 1;
 
 const qualified = (title: string, detail: string): string => `${title}（${detail}）`;
 
@@ -211,13 +207,13 @@ const personNamed = (person: PersonRow): Named => ({
 const sharedCount = (shared: Readonly<Record<string, readonly Named[]>>, title: string): number =>
   pipe(
     Option.fromUndefinedOr(shared[title]),
-    Option.match({ onNone: () => SINGLE, onSome: (same) => same.length }),
+    Option.match({ onNone: () => UNSHARED, onSome: (same) => same.length }),
   );
 
 const pageTitlesOf = (entries: readonly Named[]): PageTitles => {
   const shared = Arr.groupBy(entries, ({ name, detail }) => qualified(name, detail));
   const titleOf = ({ name, detail, id }: Named): string =>
-    Bool.match(sharedCount(shared, qualified(name, detail)) > SINGLE, {
+    Bool.match(sharedCount(shared, qualified(name, detail)) > UNSHARED, {
       onFalse: () => qualified(name, detail),
       onTrue: () => qualified(name, `${detail}・No.${id.toString()}`),
     });

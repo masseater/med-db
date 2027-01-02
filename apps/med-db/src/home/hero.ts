@@ -1,4 +1,4 @@
-import { formatNumber, verbatim } from "@r_masseater/plover";
+import { formatNumber, hrefOf, verbatim } from "@r_masseater/plover";
 import {
   Badge,
   Button,
@@ -17,6 +17,7 @@ import type { Html } from "effect/ui/html";
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
+import type { AppRouteType } from "#/routes/index.ts";
 import { SiteSearch } from "#/ui/index.ts";
 
 import { Danmaku } from "./danmaku-view.ts";
@@ -45,16 +46,11 @@ export type HeroOptions<Msg> = Readonly<{
 
 const statLink = <Msg>(
   html: Html.H<Msg>,
-  { href, text }: Readonly<{ href: string; text: LocalizedText }>,
+  { route, text }: Readonly<{ route: AppRouteType; text: LocalizedText }>,
 ): ReturnType<Html.H<Msg>["a"]["attr"]> =>
-  ButtonLink(html, { href, variant: "outline", size: "sm" }).children(text);
-
-/** @hime5 med-db.hero.links */
-const LINKS = {
-  videos: AppRoute.print(AppRoute.Videos({ search: {} })),
-  songs: AppRoute.print(AppRoute.Songs({ search: {} })),
-  people: AppRoute.print(AppRoute.People({ search: {} })),
-} as const;
+  ButtonLink(html, { href: hrefOf(AppRoute, route), variant: "outline", size: "sm" }).children(
+    text,
+  );
 
 const statChips = <Msg>(
   html: Html.H<Msg>,
@@ -75,16 +71,16 @@ const statChips = <Msg>(
   );
   return Cluster(html.div, { gap: "sm", justify: "center", align: "center" }).children(
     statLink(html, {
-      href: LINKS.videos,
+      route: AppRoute.Videos({ search: {} }),
       text: messages.text("statVideos", { count: videosCount }),
     }),
     statLink(html, {
-      href: LINKS.songs,
+      route: AppRoute.Songs({ search: {} }),
       text: messages.text("statSongs", { count: songsCount }),
     }),
     parts,
     statLink(html, {
-      href: LINKS.people,
+      route: AppRoute.People({ search: {} }),
       text: messages.text("statPeople", { count: peopleCount }),
     }),
   );

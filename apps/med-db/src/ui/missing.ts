@@ -2,12 +2,11 @@ import { Link, Stack, Text, tones } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
-import { AppRoute } from "#/routes/index.ts";
 
 import { PageTitle } from "./page-title.ts";
 
 /** @hime5 med-db.missing.home */
-const HOME = AppRoute.print(AppRoute.Home());
+const HOME = "/";
 
 /** @hime5 med-db.missing.link-tone */
 const LINK_TONE = tones().primary;

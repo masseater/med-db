@@ -16,8 +16,8 @@ interface Known {
   readonly people: Ids;
 }
 
-/** @hime5 med-db.problems.single */
-const SINGLE = 1;
+/** @hime5 med-db.problems.unshared */
+const UNSHARED = 1;
 
 /** @hime5 med-db.problems.no-staff */
 const NO_STAFF: NonNullable<Part["staff"]> = [];
@@ -83,7 +83,7 @@ const duplicateNames = (people: CatalogFiles["people"]): readonly string[] =>
   pipe(
     Arr.groupBy(people, ({ name }) => name),
     Rec.toEntries,
-    Arr.filter(([, same]) => same.length > SINGLE),
+    Arr.filter(([, same]) => same.length > UNSHARED),
     Arr.map(
       ([name, same]) => `${fileList(same)} share the name ${name}. Merge them into one person.`,
     ),

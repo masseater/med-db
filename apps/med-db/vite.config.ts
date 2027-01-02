@@ -1,24 +1,24 @@
 import { fileURLToPath } from "node:url";
 
+import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { alchemyTasks, deployCheckedBy, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
 import { plover } from "@r_masseater/plover/vite";
+import { ManagedRuntime, Option } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
-import { SITE_ORIGIN } from "./src/config/index.ts";
+import { SEARCH_INDEX_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./src/config/index.ts";
+import { theme } from "./src/theme.ts";
 import { catalogData } from "./src/vite/index.ts";
+
+/** @hime5 med-db.vite.config.catalog-folder */
+const CATALOG_FOLDER = fileURLToPath(new URL("./data", import.meta.url));
+
+/** @hime5 med-db.vite.config.catalog */
+const catalog = await ManagedRuntime.make(nodeServices).runPromise(catalogData(CATALOG_FOLDER));
 
 /** @hime5 med-db.vite.config.app-config */
 const appConfig: UserConfig = {
-  msch: {
-    devDependencies: {
-      "plover reads the OpenTelemetry packages as optional peers": { use: ["instrumentation"] },
-      "plover renders the pages at build time in Miniflare": { dependencies: ["miniflare"] },
-    },
-    fallow: {
-      ignoreExports: [{ file: "virtual-*.d.ts", exports: ["data"] }],
-    },
-  },
   run: {
     tasks: {
       ...alchemyTasks(),
@@ -35,8 +35,28 @@ const appConfig: UserConfig = {
   },
   test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [
-    catalogData(fileURLToPath(new URL("./data", import.meta.url))),
-    plover({ browserSampleRate: 0.1 }),
+    catalog,
+    plover({
+      name: SITE_NAME,
+      theme,
+      visibility: {
+        origin: SITE_ORIGIN,
+        image: "/icon-512.png",
+        indexed: Option.isSome(SEARCH_INDEX_ORIGIN),
+        routes: [
+          "/",
+          "/people",
+          "/people/:id",
+          "/search",
+          "/songs",
+          "/songs/:id",
+          "/videos",
+          "/videos/:id",
+        ],
+      },
+      sampling: { browser: 0.1 },
+      optOut: { login: "Everyone reads the public catalog without an account" },
+    }),
   ],
 };
 

@@ -1,10 +1,13 @@
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
-/** @hime5 med-db.files.none */
-const NONE = 0;
+/** @hime5 med-db.files.below-ids */
+const BELOW_IDS = 0;
+
+/** @hime5 med-db.files.video-start */
+const VIDEO_START = 0;
 
 /** @hime5 med-db.files.id */
-const Id = Schema.Int.check(Schema.isGreaterThan(NONE));
+const Id = Schema.Int.check(Schema.isGreaterThan(BELOW_IDS));
 
 /** @hime5 med-db.files.html-escapes */
 const HTML_ESCAPES = ["&amp;", "&lt;", "&gt;", "&quot;", "&apos;", "&nbsp;", "&#"];
@@ -24,7 +27,7 @@ const PlainText = Schema.NonEmptyString.check(
 const Text = Schema.optionalKey(PlainText);
 
 /** @hime5 med-db.files.seconds */
-const Seconds = Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(NONE)));
+const Seconds = Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(VIDEO_START)));
 
 /** @hime5 med-db.files.video-kinds */
 export const VIDEO_KINDS = ["medley", "collab", "single", "other"] as const;

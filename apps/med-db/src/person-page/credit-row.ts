@@ -4,12 +4,13 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { PersonDetail } from "#/catalog-views/index.ts";
-import { RevealMessage } from "#/model/index.ts";
 import { revealed } from "#/revealed.ts";
 import { SongLink } from "#/song/index.ts";
 import { Accent, Cell, DataTable, MoreRows, Row, Titled, messages } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
 import { VideoLink } from "#/video/index.ts";
+
+import { RevealMessage } from "./reveal-message.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 

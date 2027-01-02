@@ -4,12 +4,12 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { STAFF_ROLE } from "#/catalog/index.ts";
-import type { PartRow, StaffRole } from "#/part/part.ts";
 import { Accent } from "#/theme.ts";
 import { partStart } from "#/video/index.ts";
 import type { Watchable } from "#/video/index.ts";
 
 import { PartFacts, PartQuote, PartStaff, PartStart, PartTitle } from "./part-bits.ts";
+import type { PartRow, StaffRole } from "./part.ts";
 
 const MARK_COLORS = [
   Accent.pink,

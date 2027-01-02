@@ -37,11 +37,11 @@ const caption = <Msg>(
     ),
   );
 
-/** @hime5 med-db.video-list.first */
-const FIRST = 0;
+/** @hime5 med-db.video-list.leading-index */
+const LEADING_INDEX = 0;
 
 const priorityAt = (index: number): ImagePriority => {
-  if (index === FIRST) {
+  if (index === LEADING_INDEX) {
     return "high";
   }
   return "lazy";

@@ -8,9 +8,13 @@
     "#/*": "./src/*",
     "#package.json": "./package.json"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@r_masseater/cloudflare-site": "catalog:",
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/plover": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack"
@@ -27,15 +31,12 @@
     "@expo-google-fonts/m-plus-rounded-1c": "catalog:",
     "@fontsource/dela-gothic-one": "catalog:",
     "@fontsource/m-plus-rounded-1c": "catalog:",
-    "@opentelemetry/api": "catalog:",
-    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@resvg/resvg-js": "catalog:",
     "alchemy": "catalog:stack",
     "drizzle-orm": "catalog:stack",
     "happy-dom": "catalog:",
-    "miniflare": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
     "typescript": "catalog:stack",

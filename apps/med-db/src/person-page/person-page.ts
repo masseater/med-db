@@ -2,14 +2,14 @@ import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { foundHead, personMeta } from "#/catalog-views/index.ts";
-import { RevealMessage } from "#/model/index.ts";
 import { ReadPerson } from "#/read-catalog/index.ts";
-import { REVEAL_STEP, revealMore } from "#/revealed.ts";
+import { REVEAL_STEP, revealMore } from "#/reveal-step.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { LoadedFound, PageSections } from "#/ui/index.ts";
 
 import { PersonCredits } from "./credit-row.ts";
 import { PersonHeader } from "./person-header.ts";
+import { RevealMessage } from "./reveal-message.ts";
 
 /** @stability experimental */
 export const PersonPage = Html.component({

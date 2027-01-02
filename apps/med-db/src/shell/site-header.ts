@@ -1,4 +1,4 @@
-import { verbatim } from "@r_masseater/plover";
+import { hrefOf, verbatim } from "@r_masseater/plover";
 import {
   Badge,
   Band,
@@ -29,24 +29,24 @@ const PLAY_MARK = "▶";
 type NavItem = Readonly<{
   tags: readonly AppRouteType["_tag"][];
   label: LocalizedText;
-  href: string;
+  route: AppRouteType;
 }>;
 
 const navItems = (): readonly NavItem[] => [
   {
     tags: ["Videos", "Video"],
     label: messages.text("videosTitle"),
-    href: AppRoute.print(AppRoute.Videos({ search: {} })),
+    route: AppRoute.Videos({ search: {} }),
   },
   {
     tags: ["Songs", "Song"],
     label: messages.text("songsTitle"),
-    href: AppRoute.print(AppRoute.Songs({ search: {} })),
+    route: AppRoute.Songs({ search: {} }),
   },
   {
     tags: ["People", "Person"],
     label: messages.text("peopleTitle"),
-    href: AppRoute.print(AppRoute.People({ search: {} })),
+    route: AppRoute.People({ search: {} }),
   },
 ];
 
@@ -55,7 +55,7 @@ const logo = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["a"]["attr"]> => {
     .attr("aria-hidden", "true")
     .children(PLAY_MARK);
   const name = Text(html.span, { display: true, size: "lg" }).children(verbatim(SITE_NAME));
-  return Link(html, { href: AppRoute.print(AppRoute.Home()), quiet: true })
+  return Link(html, { href: "/", quiet: true })
     .attr("aria-label", messages.text("toTop"))
     .children(Cluster(html.span, { gap: "sm", nowrap: true }).children(mark, name));
 };
@@ -73,9 +73,12 @@ const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): View.Child<Msg> =>
         navItems(),
         Arr.map((item) => {
           const link = links
-            .link({ element: html.a.attr("href", item.href), active: isActive(item, route) })
+            .link({
+              element: html.a.attr("href", hrefOf(AppRoute, item.route)),
+              active: isActive(item, route),
+            })
             .children(item.label);
-          return links.item(html.li).key(item.href).children(link);
+          return links.item(html.li).key(item.label).children(link);
         }),
       );
       return Text(links.root(html.nav), { size: "sm", bold: true })

@@ -2,8 +2,8 @@ import type { verbatim } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
+import { ListMessage, ListModel, listInit, listUpdate } from "#/browse-list/index.ts";
 import { filterVideos } from "#/catalog-views/index.ts";
-import { ListMessage, ListModel, listInit, listUpdate } from "#/model/index.ts";
 import { ReadVideos } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { messages, ListResults, ListSearch, PageRows, PageTitle } from "#/ui/index.ts";

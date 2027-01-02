@@ -1,7 +1,6 @@
 export { filterPeople, filterSongs, filterVideos } from "./filter.ts";
 export { personSummaries, songSummaries, summariesOf, videoSummaries } from "./summaries.ts";
 export {
-  HOME_LIMITS,
   PICKUP_SIZE,
   PickupJson,
   HomeDataJson,

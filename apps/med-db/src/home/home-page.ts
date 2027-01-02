@@ -20,8 +20,8 @@ const HomeMessage = UiSchema.TaggedEnum({ ToggledDanmaku: {}, ReachedPickup: {},
 /** @hime5 med-db.home-page.undrawn */
 const UNDRAWN = 0;
 
-/** @hime5 med-db.home-page.next */
-const NEXT = 1;
+/** @hime5 med-db.home-page.first-round */
+const FIRST_ROUND = Num.increment(UNDRAWN);
 
 const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): LocalizedText =>
   messages.text("partCount", { count });
@@ -49,7 +49,7 @@ const HomePageNoDeps = Html.component({
   init: () => ({ playing: true, round: UNDRAWN }),
   update: {
     ToggledDanmaku: (step) => step.evolve({ playing: (playing) => !playing }),
-    ReachedPickup: (step) => step.evolve({ round: (round) => Num.max(round, NEXT) }),
+    ReachedPickup: (step) => step.evolve({ round: (round) => Num.max(round, FIRST_ROUND) }),
     Redrew: (step) => step.evolve({ round: Num.increment }),
   },
   view: (html, model) => {

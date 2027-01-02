@@ -4,6 +4,9 @@ import { fromCatalog } from "#/catalog/index.server.ts";
 import { listedIn, lookup, pageTitleOf } from "#/catalog/index.ts";
 import type { Catalog, CreditRow, PersonRow, StaffRole, VideoRow } from "#/catalog/index.ts";
 
+/** @hime5 med-db.person.server.song-title */
+type SongTitle = Readonly<{ id: number; title: string }>;
+
 /** @hime5 med-db.person.server.credit */
 type Credit = Readonly<{
   role: StaffRole;
@@ -11,7 +14,7 @@ type Credit = Readonly<{
     id: number;
     position: number;
     label: string | null;
-    song: Readonly<{ id: number; title: string }> | null;
+    song: SongTitle | null;
     video: Pick<VideoRow, "id" | "title" | "kind" | "thumbnailUrl">;
   }>;
 }>;
@@ -28,12 +31,11 @@ const byVideoThenPosition = Order.combine(
   Order.mapInput(Order.Number, ({ part }: Credit) => part.position),
 );
 
-const songOf = (catalog: Catalog, songId: number | null): Credit["part"]["song"] =>
+const songOf = (catalog: Catalog, songId: number | null): Option.Option<SongTitle> =>
   pipe(
     Option.fromNullOr(songId),
     Option.flatMap(lookup(catalog.song)),
     Option.map((song) => ({ id: song.id, title: song.title })),
-    Option.getOrNull,
   );
 
 const shownCredit =
@@ -47,7 +49,7 @@ const shownCredit =
           id: part.id,
           position: part.position,
           label: part.label,
-          song: songOf(catalog, part.songId),
+          song: Option.getOrNull(songOf(catalog, part.songId)),
           video: { id, title, kind, thumbnailUrl },
         },
       })),

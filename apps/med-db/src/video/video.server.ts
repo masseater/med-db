@@ -37,12 +37,11 @@ const byPosition = Order.mapInput(Order.Number, ({ position }: PartRow) => posit
 const titled = <Row extends Titled>(
   rows: ReadonlyMap<number, Row>,
   id: number | null,
-): Titled | null =>
+): Option.Option<Titled> =>
   pipe(
     Option.fromNullOr(id),
     Option.flatMap(lookup(rows)),
     Option.map((row) => ({ id: row.id, title: row.title })),
-    Option.getOrNull,
   );
 
 const staffOf = (catalog: Catalog, part: PartRow): ShownPart["staff"] =>
@@ -68,8 +67,8 @@ const shownPart =
     startSec: part.startSec,
     note: part.note,
     comment: part.comment,
-    song: titled(catalog.song, part.songId),
-    refVideo: titled(catalog.video, part.refVideoId),
+    song: Option.getOrNull(titled(catalog.song, part.songId)),
+    refVideo: Option.getOrNull(titled(catalog.video, part.refVideoId)),
     staff: staffOf(catalog, part),
   });
 

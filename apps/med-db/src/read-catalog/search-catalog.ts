@@ -9,7 +9,9 @@ import {
   SearchResultsJson,
 } from "#/catalog-views/index.ts";
 import type { SearchResults } from "#/catalog-views/index.ts";
-import { SEARCHED } from "#/read-catalog/freshness.ts";
+
+/** @hime5 med-db.search-catalog.searched-for */
+const SEARCHED_FOR = "1 minute";
 
 /** @hime5 med-db.search-catalog.search-limit */
 const SEARCH_LIMIT = 20;
@@ -46,7 +48,7 @@ export class SearchCatalog extends queryService<SearchCatalog>()({
   access: publicAccess(),
   args: { keyword: Schema.String },
   success: SearchResultsJson,
-  staleTime: SEARCHED,
+  staleTime: SEARCHED_FOR,
 }) {}
 
 /**
