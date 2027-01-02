@@ -14,7 +14,7 @@ import { numbered } from "./page-head.ts";
  * @stability experimental
  */
 export const detailPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Video" | "Song" | "Person"
 > = {
   Video: page(VideoPage, {

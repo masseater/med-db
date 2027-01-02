@@ -5,8 +5,8 @@ import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import { ListMessage } from "#/browse-list/index.ts";
 import { messages } from "#/messages.ts";
-import { ListMessage } from "#/model/index.ts";
 import { revealed } from "#/revealed.ts";
 
 import { KeywordFilter } from "./keyword-form.ts";

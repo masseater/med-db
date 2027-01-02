@@ -4,12 +4,13 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
-import { staffRoleLabel } from "#/part/part.ts";
-import type { Named, PartRow, StaffRole } from "#/part/part.ts";
 import { PersonLink } from "#/person/index.ts";
 import { SongLink } from "#/song/index.ts";
 import { VideoLink } from "#/video/index.ts";
 import type { PartStartLink } from "#/video/index.ts";
+
+import { staffRoleLabel } from "./part.ts";
+import type { Named, PartRow, StaffRole } from "./part.ts";
 
 const facts = () =>
   [

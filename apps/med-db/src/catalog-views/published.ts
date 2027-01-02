@@ -191,9 +191,6 @@ export type VideoSummary = typeof VideoSummaryJson.Type;
 export type SongSummary = typeof SongSummaryJson.Type;
 export type PersonSummary = typeof PersonSummaryJson.Type;
 
-/** @hime5 med-db.published.home-limits */
-export const HOME_LIMITS = { videos: 8, songs: 32 } as const;
-
 /** @hime5 med-db.published.found-song */
 const FoundSong = Schema.Struct({ id: Id, title: Schema.String });
 

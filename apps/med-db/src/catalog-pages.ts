@@ -15,7 +15,7 @@ import { siteDescription, siteName, titled } from "./page-head.ts";
  * @stability experimental
  */
 export const catalogPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Home" | "Search" | "Videos" | "Songs" | "People"
 > = {
   Home: page(HomePage, {

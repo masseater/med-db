@@ -1,3 +1,4 @@
+import { hrefOf } from "@r_masseater/plover";
 import { ButtonLink, Rail } from "@r_masseater/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -15,8 +16,8 @@ type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: 
 const variantOf = (selected: boolean): ButtonVariant =>
   Bool.match(selected, { onTrue: () => "solid" as const, onFalse: () => "outline" as const });
 
-const kindHref = (kind: Option.Option<VideoKind>): string =>
-  AppRoute.print(AppRoute.Videos({ search: { kind: Option.getOrUndefined(kind) } }));
+const kindHref = (kind: Option.Option<VideoKind>): ReturnType<typeof hrefOf<typeof AppRoute>> =>
+  hrefOf(AppRoute, AppRoute.Videos({ search: { kind: Option.getOrUndefined(kind) } }));
 
 const chip = <Msg>(
   html: Html.H<Msg>,

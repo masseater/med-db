@@ -1,3 +1,5 @@
+/// <reference path="../../node_modules/.plover/site-config.d.ts" />
+
 import type { ReadHomeLive as server0 } from "#/read-catalog/read-home.server.ts";
 import type { ReadHome as service0 } from "#/read-catalog/read-home.ts";
 import type { ReadPeopleLive as server1 } from "#/read-catalog/read-people.server.ts";
@@ -12,9 +14,9 @@ import type { ReadVideoLive as server5 } from "#/read-catalog/read-video.server.
 import type { ReadVideo as service5 } from "#/read-catalog/read-video.ts";
 import type { ReadVideosLive as server6 } from "#/read-catalog/read-videos.server.ts";
 import type { ReadVideos as service6 } from "#/read-catalog/read-videos.ts";
+import type { AppRoute as routes } from "#/routes/index.ts";
 
 import type { app } from "#/app.ts";
-import type { theme } from "#/theme.ts";
 
 /** @stability experimental */
 export type { Register } from "@r_masseater/plover/register";
@@ -37,7 +39,7 @@ declare module "@r_masseater/plover/register" {
       | typeof server4
       | typeof server5
       | typeof server6;
-    readonly theme: typeof theme;
+    readonly routes: typeof routes;
   }
 }
 

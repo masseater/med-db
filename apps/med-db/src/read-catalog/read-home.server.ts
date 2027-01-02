@@ -1,10 +1,12 @@
 import { Effect } from "effect";
 
 import { getStats, rankSongs, rankVideos } from "#/catalog-views/index.server.ts";
-import { HOME_LIMITS } from "#/catalog-views/index.ts";
 import { served } from "#/read-catalog/served.server.ts";
 
 import { ReadHome } from "./read-home.ts";
+
+/** @hime5 med-db.read-home.server.home-limits */
+const HOME_LIMITS = { videos: 8, songs: 32 } as const;
 
 /** @hime5 med-db.read-home.server.home-data */
 const homeData = Effect.all(

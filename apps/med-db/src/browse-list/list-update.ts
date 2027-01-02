@@ -1,6 +1,6 @@
 import type { Command, Component } from "effect/ui";
 
-import { REVEAL_STEP, revealMore } from "#/revealed.ts";
+import { REVEAL_STEP, revealMore } from "#/reveal-step.ts";
 import type { AppRouteType } from "#/routes/index.ts";
 
 import { searchingFor } from "./keyword-update.ts";

@@ -3,7 +3,6 @@ import { Button, FilterForm, Input, SearchForm } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
-import { AppRoute } from "#/routes/index.ts";
 
 /** @hime5 med-db.keyword-form.name */
 const NAME = "keyword";
@@ -64,7 +63,7 @@ export const KeywordFilter = <Msg>(
 /** @stability experimental */
 export const SiteSearch = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["search"]["attr"]> =>
   KeywordForm(html, {
-    action: AppRoute.print(AppRoute.Search({ search: {} })),
+    action: "/search",
     label: messages.text("searchLabel"),
     keyword: "",
   });

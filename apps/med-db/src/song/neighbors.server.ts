@@ -6,13 +6,10 @@ import type { Catalog, PartRow } from "#/catalog/index.ts";
 import { neighborsOf } from "#/song/neighbors.ts";
 import type { Neighbors, SiblingPart } from "#/song/neighbors.ts";
 
-/** @hime5 med-db.neighbors.server.none */
-const NONE: readonly PartRow[] = [];
-
 const timed = (part: PartRow): boolean => part.startSec !== null && part.endSec !== null;
 
 const partsIn = (parts: ReadonlyMap<number, readonly PartRow[]>, id: number): readonly PartRow[] =>
-  Option.getOrElse(Option.fromUndefinedOr(parts.get(id)), () => NONE);
+  Option.getOrElse(Option.fromUndefinedOr(parts.get(id)), (): readonly PartRow[] => []);
 
 const orderedOf = (catalog: Catalog, videoId: number): boolean =>
   pipe(

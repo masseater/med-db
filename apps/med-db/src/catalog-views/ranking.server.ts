@@ -6,8 +6,11 @@ import { fromCatalog } from "#/catalog/index.server.ts";
 import type { CatalogData } from "#/catalog/index.server.ts";
 import type { Catalog } from "#/catalog/index.ts";
 
-/** @hime5 med-db.ranking.server.none */
-const NONE = 0;
+/** @hime5 med-db.ranking.server.unused */
+const UNUSED = 0;
+
+/** @hime5 med-db.ranking.server.part-less */
+const PART_LESS = 0;
 
 /** @hime5 med-db.ranking.server.ranked-song */
 export type RankedSong = Readonly<{ id: number; title: string; useCount: number }>;
@@ -30,7 +33,7 @@ const songRanking =
   (catalog: Catalog): readonly RankedSong[] =>
     pipe(
       songSummaries(catalog),
-      Arr.filter(({ useCount }) => useCount > NONE),
+      Arr.filter(({ useCount }) => useCount > UNUSED),
       Arr.take(limit),
       Arr.map(({ id, title, useCount }) => ({ id, title, useCount })),
     );
@@ -40,7 +43,7 @@ const videoRanking =
   (catalog: Catalog): readonly RankedVideo[] => {
     const used = pipe(
       videoSummaries(catalog),
-      Arr.filter(({ partCount }) => partCount > NONE),
+      Arr.filter(({ partCount }) => partCount > PART_LESS),
     );
     return pipe(
       Arr.sort(used, byParts),

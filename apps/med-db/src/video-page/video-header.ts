@@ -4,10 +4,10 @@ import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { VideoDetail } from "#/catalog-views/index.ts";
-import { formatDate } from "#/date.ts";
 import { Facts, Note, messages } from "#/ui/index.ts";
 import { KindBadge, embedUrl, watchUrl } from "#/video/index.ts";
 
+import { formatDate } from "./format-date.ts";
 import { VideoPlayer } from "./video-player.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
@@ -20,9 +20,7 @@ const watchLink = <Msg>(
     watchUrl({ target: video, start: Option.none() }),
     Option.filter(() => Option.isNone(embedUrl(video))),
     Option.map((href) =>
-      ButtonLink(html, { href })
-        .attrs({ target: "_blank", rel: "noreferrer" })
-        .children(messages.text("openVideo")),
+      ButtonLink(html, { href, external: true }).children(messages.text("openVideo")),
     ),
     Option.toArray,
   );

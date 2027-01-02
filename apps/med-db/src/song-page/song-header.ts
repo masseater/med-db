@@ -39,9 +39,9 @@ const original = <Msg>(
   pipe(
     Option.fromNullOr(url),
     Option.map((href) =>
-      ButtonLink(html, { href, variant: "outline" })
-        .attrs({ target: "_blank", rel: "noreferrer" })
-        .children(messages.text("openOriginal")),
+      ButtonLink(html, { href, external: true, variant: "outline" }).children(
+        messages.text("openOriginal"),
+      ),
     ),
     Option.toArray,
   );

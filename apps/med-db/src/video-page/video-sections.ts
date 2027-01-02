@@ -5,8 +5,8 @@ import type { Html } from "effect/ui/html";
 
 import type { VideoDetail } from "#/catalog-views/index.ts";
 import { messages } from "#/messages.ts";
-import { Setlist } from "#/part/index.ts";
 import { Titled, TitledWhenAny } from "#/ui/index.ts";
+import { Setlist } from "#/video-page/part/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 /** @stability experimental */

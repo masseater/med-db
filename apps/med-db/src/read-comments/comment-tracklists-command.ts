@@ -10,11 +10,14 @@ import type { Video } from "#/read-comments/part-less-videos/index.ts";
 import { candidatesOf } from "#/read-comments/tracklist/index.ts";
 import type { Candidate, NicoComment } from "#/read-comments/tracklist/index.ts";
 
-/** @hime5 med-db.read-comments.comment-tracklists-command.none */
-const NONE = 0;
+/** @hime5 med-db.read-comments.comment-tracklists-command.from-start */
+const FROM_START = 0;
 
-/** @hime5 med-db.read-comments.comment-tracklists-command.one */
-const ONE = 1;
+/** @hime5 med-db.read-comments.comment-tracklists-command.unheard */
+const UNHEARD = 0;
+
+/** @hime5 med-db.read-comments.comment-tracklists-command.every-video */
+const EVERY_VIDEO = 1;
 
 /** @hime5 med-db.read-comments.comment-tracklists-command.default-delay-ms */
 const DEFAULT_DELAY_MS = 1500;
@@ -34,10 +37,18 @@ type Outcome = Readonly<{
   error: string;
 }>;
 
+/** @hime5 med-db.read-comments.comment-tracklists-command.summary */
+type Summary = Readonly<{
+  read: number;
+  failed: number;
+  withTracklist: number;
+  failures: readonly Pick<Outcome, "videoId" | "error">[];
+}>;
+
 /** @hime5 med-db.read-comments.comment-tracklists-command.settings */
 const settings = Config.all({
-  offset: Config.Number("OFFSET").pipe(Config.withDefault(NONE)),
-  stride: Config.Number("STRIDE").pipe(Config.withDefault(ONE)),
+  offset: Config.Number("OFFSET").pipe(Config.withDefault(FROM_START)),
+  stride: Config.Number("STRIDE").pipe(Config.withDefault(EVERY_VIDEO)),
   limit: Config.Number("LIMIT"),
   delayMs: Config.Number("DELAY_MS").pipe(Config.withDefault(DEFAULT_DELAY_MS)),
 });
@@ -56,7 +67,7 @@ const heard = (video: Video, comments: readonly NicoComment[]): Outcome => ({
 
 const missed = (video: Video, { message }: NicoError): Outcome => ({
   ...video,
-  comments: NONE,
+  comments: UNHEARD,
   candidates: [],
   error: message,
 });
@@ -81,14 +92,14 @@ const chosenOf = (
 ): readonly Video[] =>
   pipe(all, Arr.chunksOf(stride), Arr.map(Arr.headNonEmpty), Arr.drop(offset), Arr.take(limit));
 
-const summaryOf = (outcomes: readonly Outcome[]): unknown => {
+const summaryOf = (outcomes: readonly Outcome[]): Summary => {
   const failed = pipe(
     outcomes,
     Arr.filter(({ error }) => Str.isNonEmpty(error)),
   );
   const listed = pipe(
     outcomes,
-    Arr.filter(({ candidates }) => candidates.length > NONE),
+    Arr.filter(({ candidates }) => Arr.isReadonlyArrayNonEmpty(candidates)),
   );
   return {
     read: outcomes.length,
@@ -112,7 +123,7 @@ const run = Effect.gen(function* run() {
     `${all.length.toString()} videos without parts, reading ${chosen.length.toString()}`,
   );
   const outcomes = yield* Effect.forEach(chosen, (video) => read(niconico, config.delayMs, video), {
-    concurrency: ONE,
+    concurrency: 1,
   });
   yield* printJson({ summary: summaryOf(outcomes) });
 });

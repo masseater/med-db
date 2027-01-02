@@ -9,13 +9,12 @@ import { messages, KeywordForm, PageSections } from "#/ui/index.ts";
 
 import { SearchResultList } from "./search-results.ts";
 
-const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
+const keywordArgs = (keyword: string | undefined): Option.Option<Readonly<{ keyword: string }>> =>
   pipe(
     Option.fromUndefinedOr(keyword),
     Option.map(Str.trim),
     Option.filter(Str.isNonEmpty),
     Option.map((trimmed) => ({ keyword: trimmed })),
-    Option.getOrUndefined,
   );
 
 const searchBox = <Msg>(
@@ -23,7 +22,7 @@ const searchBox = <Msg>(
   keyword: string,
 ): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const form = KeywordForm(html, {
-    action: AppRoute.print(AppRoute.Search({ search: {} })),
+    action: "/search",
     label: messages.text("searchLabel"),
     keyword,
   });
@@ -41,7 +40,7 @@ const SearchPageNoDeps = Html.component({
   queries: {
     results: {
       query: SearchCatalog,
-      args: ({ props }) => keywordArgs(props.route.search.keyword),
+      args: ({ props }) => Option.getOrUndefined(keywordArgs(props.route.search.keyword)),
     },
   },
 }).make({

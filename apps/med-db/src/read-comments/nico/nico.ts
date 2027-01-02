@@ -45,8 +45,8 @@ const RADIX = 36;
 /** @hime5 med-db.read-comments.nico.track-range */
 const TRACK_RANGE = 2_000_000_000;
 
-/** @hime5 med-db.read-comments.nico.none */
-const NONE = 0;
+/** @hime5 med-db.read-comments.nico.lowest-track */
+const LOWEST_TRACK = 0;
 
 /** @hime5 med-db.read-comments.nico.first-failing-status */
 const FIRST_FAILING_STATUS = 400;
@@ -87,21 +87,18 @@ const decodeThreads = Schema.decodeUnknownEffect(Threads);
 const failure = (what: string, detail: string): NicoError =>
   NicoError.make({ message: `${what}: ${detail}` });
 
-const snippetOf = (response: HttpClientResponse.HttpClientResponse): Effect.Effect<string> =>
-  response.text.pipe(
-    Effect.map(Str.slice(NONE, SNIPPET)),
-    Effect.orElseSucceed(() => ""),
-  );
-
 const rejected = (
   what: string,
   response: HttpClientResponse.HttpClientResponse,
-): Effect.Effect<never, NicoError> =>
-  snippetOf(response).pipe(
-    Effect.flatMap((snippet) =>
-      Effect.fail(failure(what, `status ${response.status.toString()} ${snippet}`)),
+): Effect.Effect<never, NicoError> => {
+  const status = `status ${response.status.toString()}`;
+  return response.text.pipe(
+    Effect.mapError(({ message }) => failure(what, `${status} ${message}`)),
+    Effect.flatMap((text) =>
+      Effect.fail(failure(what, `${status} ${Str.takeLeft(SNIPPET)(text)}`)),
     ),
   );
+};
 
 const jsonOf = (
   what: string,
@@ -128,16 +125,17 @@ const send = (
     Effect.flatMap((response) => answered(what, response)),
   );
 
-const watchRequest = (videoId: string): Effect.Effect<HttpClientRequest.HttpClientRequest> =>
-  Effect.gen(function* watching() {
-    const now = yield* Clock.currentTimeMillis;
-    const random = yield* Random.nextIntBetween(NONE, TRACK_RANGE);
-    const track = `${random.toString(RADIX)}_${now.toString()}`;
-    const query = `_frontendId=${FRONTEND_ID}&_frontendVersion=${FRONTEND_VERSION}&actionTrackId=${track}`;
-    return HttpClientRequest.get(`${WATCH_API}/${videoId}?${query}`).pipe(
-      HttpClientRequest.setHeader("user-agent", CLIENT),
-    );
-  });
+const watchRequest = Effect.fn(function* watchRequest(
+  videoId: string,
+): Effect.fn.Return<HttpClientRequest.HttpClientRequest> {
+  const now = yield* Clock.currentTimeMillis;
+  const random = yield* Random.nextIntBetween(LOWEST_TRACK, TRACK_RANGE);
+  const track = `${random.toString(RADIX)}_${now.toString()}`;
+  const query = `_frontendId=${FRONTEND_ID}&_frontendVersion=${FRONTEND_VERSION}&actionTrackId=${track}`;
+  return HttpClientRequest.get(`${WATCH_API}/${videoId}?${query}`).pipe(
+    HttpClientRequest.setHeader("user-agent", CLIENT),
+  );
+});
 
 const threadsRequest = (watch: typeof Watch.Type): HttpClientRequest.HttpClientRequest => {
   const { server, threadKey, params } = watch.data.comment.nvComment;
@@ -151,26 +149,25 @@ const threadsRequest = (watch: typeof Watch.Type): HttpClientRequest.HttpClientR
   );
 };
 
-const readComments = (
+const readComments = Effect.fn(function* readComments(
   client: HttpClient.HttpClient,
   videoId: string,
-): Effect.Effect<readonly NicoComment[], NicoError> =>
-  Effect.gen(function* reading() {
-    const request = yield* watchRequest(videoId);
-    const watchJson = yield* send(client, "watch", request);
-    const watch = yield* decodeWatch(watchJson).pipe(
-      Effect.mapError(({ message }) => failure("watch had an unexpected shape", message)),
-    );
-    const threadsJson = yield* send(client, "threads", threadsRequest(watch));
-    const threads = yield* decodeThreads(threadsJson).pipe(
-      Effect.mapError(({ message }) => failure("threads had an unexpected shape", message)),
-    );
-    return pipe(
-      threads.data.threads,
-      Arr.filter(({ fork }) => fork !== EASY),
-      Arr.flatMap(({ comments }) => comments),
-    );
-  });
+): Effect.fn.Return<readonly NicoComment[], NicoError> {
+  const request = yield* watchRequest(videoId);
+  const watchJson = yield* send(client, "watch", request);
+  const watch = yield* decodeWatch(watchJson).pipe(
+    Effect.mapError(({ message }) => failure("watch had an unexpected shape", message)),
+  );
+  const threadsJson = yield* send(client, "threads", threadsRequest(watch));
+  const threads = yield* decodeThreads(threadsJson).pipe(
+    Effect.mapError(({ message }) => failure("threads had an unexpected shape", message)),
+  );
+  return pipe(
+    threads.data.threads,
+    Arr.filter(({ fork }) => fork !== EASY),
+    Arr.flatMap(({ comments }) => comments),
+  );
+});
 
 /** @hime5 med-db.read-comments.nico.live-niconico */
 export const liveNiconico: Layer.Layer<Niconico> = Layer.effect(

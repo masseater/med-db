@@ -4,13 +4,13 @@ import type { PersonSummary, SongSummary, VideoSummary } from "#/catalog-views/p
 import { listedIn } from "#/catalog/index.ts";
 import type { Catalog, PartRow, PersonRow, SongRow, VideoRow } from "#/catalog/index.ts";
 
-/** @hime5 med-db.summaries.none */
-const NONE = 0;
+/** @hime5 med-db.summaries.unlisted */
+const UNLISTED = 0;
 
 const countOf = <Row>(rows: ReadonlyMap<number, readonly Row[]>, id: number): number =>
   pipe(
     Option.fromUndefinedOr(rows.get(id)),
-    Option.match({ onNone: () => NONE, onSome: (found) => found.length }),
+    Option.match({ onNone: () => UNLISTED, onSome: (found) => found.length }),
   );
 
 const distinctVideos = (parts: readonly PartRow[]): number =>

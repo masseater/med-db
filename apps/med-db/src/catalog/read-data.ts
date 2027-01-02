@@ -1,3 +1,4 @@
+import { JSON_EXTENSION } from "@r_masseater/glossary";
 import {
   Array as Arr,
   Effect,
@@ -21,9 +22,6 @@ export class CatalogDataError extends taggedError<
   CatalogDataError,
   { readonly brand: unique symbol }
 >()("CatalogDataError", { message: Schema.String }, { identifier: "CatalogDataError" }) {}
-
-/** @hime5 med-db.read-data.json-extension */
-const JSON_EXTENSION = ".json";
 
 /** @hime5 med-db.read-data.start */
 const START = 0;
@@ -60,35 +58,38 @@ const listedOf = (name: string): readonly Listed[] =>
 
 const byId = Order.mapInput(Order.Number, ({ id }: Readonly<{ id: number }>) => id);
 
-const readFile =
-  <Row extends object>(directory: string, decode: Decode<Row>) =>
-  ({ name, id }: Listed): Effect.Effect<WithId<Row>, CatalogDataError, Files> =>
-    Effect.gen(function* read() {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const file = path.join(directory, name);
-      return yield* fs.readFileString(file).pipe(
-        Effect.flatMap(decode),
-        Effect.mapBoth({
-          onFailure: (cause) => CatalogDataError.make({ message: `${file}: ${cause.message}` }),
-          onSuccess: (body) => ({ ...body, id }),
-        }),
-      );
-    });
-
-const filesIn = <Row extends object>(
+const readFile = <Row extends object>(
   directory: string,
   decode: Decode<Row>,
-): Effect.Effect<readonly WithId<Row>[], CatalogDataError | PlatformError.PlatformError, Files> =>
-  Effect.gen(function* files() {
+): ((listed: Listed) => Effect.Effect<WithId<Row>, CatalogDataError, Files>) =>
+  Effect.fn(function* read({
+    name,
+    id,
+  }: Listed): Effect.fn.Return<WithId<Row>, CatalogDataError, Files> {
     const fs = yield* FileSystem.FileSystem;
-    const names = yield* fs.readDirectory(directory);
-    const listed = pipe(names, Arr.flatMap(listedOf));
-    const rows = yield* Effect.forEach(listed, readFile(directory, decode), {
-      concurrency: READ_AT_ONCE,
-    });
-    return Arr.sort(rows, byId);
+    const path = yield* Path.Path;
+    const file = path.join(directory, name);
+    return yield* fs.readFileString(file).pipe(
+      Effect.flatMap(decode),
+      Effect.mapBoth({
+        onFailure: (cause) => CatalogDataError.make({ message: `${file}: ${cause.message}` }),
+        onSuccess: (body) => ({ ...body, id }),
+      }),
+    );
   });
+
+const filesIn = Effect.fn(function* filesIn<Row extends object>(
+  directory: string,
+  decode: Decode<Row>,
+): Effect.fn.Return<readonly WithId<Row>[], CatalogDataError | PlatformError.PlatformError, Files> {
+  const fs = yield* FileSystem.FileSystem;
+  const names = yield* fs.readDirectory(directory);
+  const listed = pipe(names, Arr.flatMap(listedOf));
+  const rows = yield* Effect.forEach(listed, readFile(directory, decode), {
+    concurrency: READ_AT_ONCE,
+  });
+  return Arr.sort(rows, byId);
+});
 
 const checked = (files: CatalogFiles): Effect.Effect<CatalogFiles, CatalogDataError> => {
   const problems = catalogProblems(files);
@@ -110,35 +111,33 @@ const decodeSong = Schema.decodeUnknownEffect(Schema.fromJsonString(SongFile));
 const decodePerson = Schema.decodeUnknownEffect(Schema.fromJsonString(PersonFile));
 
 /** @stability experimental */
-export const readVideoFiles = (
+export const readVideoFiles = Effect.fn(function* readVideoFiles(
   data: string,
-): Effect.Effect<
+): Effect.fn.Return<
   CatalogFiles["videos"],
   CatalogDataError | PlatformError.PlatformError,
   FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* read() {
-    const path = yield* Path.Path;
-    return yield* filesIn(path.join(data, "videos"), decodeVideo);
-  });
+> {
+  const path = yield* Path.Path;
+  return yield* filesIn(path.join(data, "videos"), decodeVideo);
+});
 
 /** @stability experimental */
-export const readCatalog = (
+export const readCatalog = Effect.fn(function* readCatalog(
   data: string,
-): Effect.Effect<
+): Effect.fn.Return<
   CatalogFiles,
   CatalogDataError | PlatformError.PlatformError,
   FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* read() {
-    const path = yield* Path.Path;
-    const files = yield* Effect.all(
-      {
-        videos: readVideoFiles(data),
-        songs: filesIn(path.join(data, "songs"), decodeSong),
-        people: filesIn(path.join(data, "people"), decodePerson),
-      },
-      { concurrency: "unbounded" },
-    );
-    return yield* checked(files);
-  }).pipe(Effect.withSpan("med-db.catalog.read"));
+> {
+  const path = yield* Path.Path;
+  const files = yield* Effect.all(
+    {
+      videos: readVideoFiles(data),
+      songs: filesIn(path.join(data, "songs"), decodeSong),
+      people: filesIn(path.join(data, "people"), decodePerson),
+    },
+    { concurrency: "unbounded" },
+  );
+  return yield* checked(files);
+});

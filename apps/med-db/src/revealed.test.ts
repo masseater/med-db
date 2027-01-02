@@ -2,7 +2,8 @@ import { Array } from "effect";
 import { identity } from "effect/Function";
 import { describe, expect, it } from "vite-plus/test";
 
-import { REVEAL_STEP, revealed, revealMore } from "./revealed.ts";
+import { REVEAL_STEP, revealMore } from "./reveal-step.ts";
+import { revealed } from "./revealed.ts";
 
 /** @hime5 med-db.revealed.test.total */
 const TOTAL = 250;

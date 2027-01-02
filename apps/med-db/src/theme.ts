@@ -52,12 +52,15 @@ const onComment = (color: OklchColor): Readonly<{ dark: TonePair }> => ({
   dark: { surface: color, foreground: NIGHT.ink, text: color },
 });
 
+/** @hime5 med-db.theme.color-scheme */
+const COLOR_SCHEME = "dark";
+
 /**
  * @hime5 med-db.theme.theme
  * @stability experimental
  */
 export const theme = defineTheme({
-  colorScheme: "dark",
+  colorScheme: COLOR_SCHEME,
   dark: {
     background: NIGHT.background,
     foreground: NIGHT.text,

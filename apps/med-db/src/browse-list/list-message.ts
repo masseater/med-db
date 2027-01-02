@@ -16,9 +16,3 @@ export const ListMessage = UiSchema.TaggedEnum({
  * @stability experimental
  */
 export const ListModel = Schema.Struct({ shown: Schema.Int });
-
-/**
- * @hime5 med-db.list-message.reveal-message
- * @stability experimental
- */
-export const RevealMessage = UiSchema.TaggedEnum({ ReachedEnd: {} });
